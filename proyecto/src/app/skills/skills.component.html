@@ -1,29 +1,33 @@
 <div class="section container" *ngIf="texts$ | async as t">
-  <header class="section-head center">
+  <header class="section-head center" appReveal>
     <p class="eyebrow">{{ t.skills.eyebrow }}</p>
     <h2 id="skills-title" class="section-title">{{ t.skills.title }}</h2>
     <p class="section-lead">{{ t.skills.lead }}</p>
   </header>
 
   <ul class="groups">
-    <li class="group card" *ngFor="let g of t.skills.groups">
-      <h3 class="group-title">
-        <span class="icon-tile"><app-icon [name]="g.icon"></app-icon></span>
-        {{ g.title }}
-      </h3>
-      <ul class="chip-list">
-        <li class="chip" *ngFor="let item of g.items">{{ item }}</li>
-      </ul>
+    <li *ngFor="let g of t.skills.groups; let i = index" [appReveal]="i % 3">
+      <div class="group card lift">
+        <h3 class="group-title">
+          <span class="icon-tile"><app-icon [name]="g.icon"></app-icon></span>
+          {{ g.title }}
+        </h3>
+        <ul class="chip-list">
+          <li class="chip" *ngFor="let item of g.items">{{ item }}</li>
+        </ul>
+      </div>
     </li>
   </ul>
 
-  <h3 class="competencies-title">{{ t.skills.competenciesTitle }}</h3>
+  <h3 class="competencies-title" appReveal>{{ t.skills.competenciesTitle }}</h3>
   <ul class="competencies">
-    <li class="competency" *ngFor="let c of t.skills.competencies">
-      <span class="icon-tile"><app-icon [name]="c.icon"></app-icon></span>
-      <div>
-        <h4>{{ c.title }}</h4>
-        <p>{{ c.description }}</p>
+    <li *ngFor="let c of t.skills.competencies; let i = index" [appReveal]="i % 2">
+      <div class="competency lift">
+        <span class="icon-tile"><app-icon [name]="c.icon"></app-icon></span>
+        <div>
+          <h4>{{ c.title }}</h4>
+          <p>{{ c.description }}</p>
+        </div>
       </div>
     </li>
   </ul>

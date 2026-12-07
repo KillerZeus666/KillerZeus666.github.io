@@ -1,45 +1,48 @@
 <div class="section container" *ngIf="texts$ | async as t">
-  <header class="section-head center">
+  <header class="section-head center" appReveal>
     <p class="eyebrow">{{ t.projects.eyebrow }}</p>
     <h2 id="projects-title" class="section-title">{{ t.projects.title }}</h2>
     <p class="section-lead">{{ t.projects.lead }}</p>
   </header>
 
   <ul class="projects-grid">
-    <li *ngFor="let p of t.projects.items; trackBy: trackById">
+    <li *ngFor="let p of t.projects.items; let i = index; trackBy: trackById" [appReveal]="i % 2">
       <article class="project card" [attr.aria-labelledby]="'project-' + p.id">
-        <div class="project-top">
-          <span class="icon-tile lg"><app-icon [name]="p.icon" [size]="24"></app-icon></span>
+        <div class="project-media" [ngClass]="'media-' + p.id">
+          <img [src]="p.image" alt="" loading="lazy" decoding="async" />
+        </div>
+
+        <div class="project-body">
           <p class="badge">
             <app-icon [name]="p.badgeIcon" [size]="16"></app-icon>
             <span>{{ p.badge }}</span>
           </p>
-        </div>
 
-        <h3 [id]="'project-' + p.id" class="project-title">{{ p.title }}</h3>
-        <p *ngIf="p.subtitle" class="project-subtitle">{{ p.subtitle }}</p>
+          <h3 [id]="'project-' + p.id" class="project-title">{{ p.title }}</h3>
+          <p *ngIf="p.subtitle" class="project-subtitle">{{ p.subtitle }}</p>
 
-        <p class="project-description">{{ p.description }}</p>
+          <p class="project-description">{{ p.description }}</p>
 
-        <h4 class="visually-hidden">{{ t.projects.stackLabel }}</h4>
-        <ul class="chip-list stack">
-          <li class="chip" *ngFor="let s of p.stack">{{ s }}</li>
-        </ul>
+          <h4 class="visually-hidden">{{ t.projects.stackLabel }}</h4>
+          <ul class="chip-list stack">
+            <li class="chip" *ngFor="let s of p.stack">{{ s }}</li>
+          </ul>
 
-        <div class="project-links" *ngIf="p.links.length">
-          <a
-            *ngFor="let l of p.links"
-            class="btn btn-sm"
-            [class.btn-primary]="l.primary"
-            [class.btn-outline]="!l.primary"
-            [href]="l.url"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <app-icon [name]="l.icon" [size]="18"></app-icon>
-            {{ l.label }}
-            <span class="visually-hidden">· {{ p.title }} {{ t.projects.opensInNewTab }}</span>
-          </a>
+          <div class="project-links" *ngIf="p.links.length">
+            <a
+              *ngFor="let l of p.links"
+              class="btn btn-sm"
+              [class.btn-primary]="l.primary"
+              [class.btn-outline]="!l.primary"
+              [href]="l.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon [name]="l.icon" [size]="18"></app-icon>
+              {{ l.label }}
+              <span class="visually-hidden">· {{ p.title }} {{ t.projects.opensInNewTab }}</span>
+            </a>
+          </div>
         </div>
       </article>
     </li>

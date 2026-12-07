@@ -1,3 +1,4 @@
+import { RevealDirective } from '../reveal.directive';
 import { IconComponent } from '../icon/icon.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -48,7 +49,7 @@ describe('SkillsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SkillsComponent, IconComponent]
+      declarations: [SkillsComponent, IconComponent, RevealDirective]
     });
     fixture = TestBed.createComponent(SkillsComponent);
     component = fixture.componentInstance;

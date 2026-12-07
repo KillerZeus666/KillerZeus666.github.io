@@ -70,7 +70,6 @@
   padding: 0.15rem 0;
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
 .footer-col a:not(.icon-link):hover {
@@ -104,8 +103,12 @@
   font-weight: 600;
 }
 
-.to-top:hover {
-  text-decoration: underline;
+.to-top app-icon {
+  transition: transform var(--dur) var(--ease);
+}
+
+.to-top:hover app-icon {
+  transform: translateY(-3px);
 }
 
 @media (max-width: 760px) {

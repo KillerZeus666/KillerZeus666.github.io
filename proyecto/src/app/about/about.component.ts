@@ -19,6 +19,10 @@ export class AboutComponent {
 
   constructor(private readonly languageService: LanguageService) {}
 
+  get activeIndex(): number {
+    return this.tabs.indexOf(this.activeTab);
+  }
+
   setTab(tab: TabId): void {
     this.activeTab = tab;
   }

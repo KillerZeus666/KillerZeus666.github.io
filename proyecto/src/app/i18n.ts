@@ -27,6 +27,8 @@ export interface ProjectLink {
 
 export interface Project {
   id: string;
+  /** Logo del proyecto en src/assets (fondo transparente) */
+  image: string;
   icon: IconName;
   title: string;
   subtitle?: string;
@@ -287,6 +289,7 @@ const ES: Texts = {
     items: [
       {
         id: 'knet',
+        image: 'assets/knet.png',
         icon: 'topology-star-3',
         title: 'KNET',
         subtitle: 'Knowledge Network & Event Technology',
@@ -303,6 +306,7 @@ const ES: Texts = {
       },
       {
         id: 'nisar',
+        image: 'assets/nova.jpg',
         icon: 'satellite',
         title: 'NISAR Hazard Watch',
         badge: 'Global Nominee · NASA Space Apps Challenge 2026',
@@ -311,11 +315,15 @@ const ES: Texts = {
           'Explorador web de evidencia radar (banda L de NASA-ISRO NISAR) que detecta cambios en la superficie terrestre a través de nubes y de noche, y los contrasta con imágenes ópticas satelitales. Permite analizar casos medidos (inundaciones, sismos InSAR, incendios forestales, deforestación y deslizamientos), ejecutar consultas en vivo sobre un globo 3D con más de 16.600 marcos orbitales, recorrer historias guiadas y consultar resultados con el asistente Nova (Claude).',
         stack: ['TypeScript', 'React', 'CesiumJS', 'Three.js', 'Recharts', 'Zod', 'Railway', 'Modal', 'NASA NISAR / FIRMS APIs'],
         links: [
-          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true }
+          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-frontend', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-backend', icon: 'brand-github' },
+          { label: 'Modelo', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-model', icon: 'brand-github' }
         ]
       },
       {
         id: 'vita',
+        image: 'assets/vita-transparent.png',
         icon: 'heart-handshake',
         title: 'VITA+',
         subtitle: 'Plataforma web de gestión y analítica para personas mayores',
@@ -325,11 +333,14 @@ const ES: Texts = {
           'Plataforma web que fortalece la gestión de información y el seguimiento integral en organizaciones que asisten a personas mayores en la UPL Entrenubes (Usme, Bogotá). Integra paneles por rol, alertas, autenticación OTP por SMS, validación de correos, analítica visual, segmentación de perfiles con K-means y generación automática de reportes en PDF.',
         stack: ['Angular 22', 'TypeScript', 'Apache ECharts', 'Java 17', 'Spring Boot 4', 'Spring Cloud Gateway', 'JWT', 'PostgreSQL (Supabase)', 'TextBee', 'Hunter API'],
         links: [
-          { label: 'Código', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github', primary: true }
+          { label: 'Demo', url: 'https://vita-plus.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github' }
         ]
       },
       {
         id: 'looksoon',
+        image: 'assets/looksoon-transparent.png',
         icon: 'music',
         title: 'Looksoon',
         subtitle: 'Red social y gestión de eventos musicales',
@@ -338,7 +349,9 @@ const ES: Texts = {
         description:
           'Aplicación nativa para Android que conecta artistas, fans, locales y curadores. Incluye autenticación con roles diferenciados, feed interactivo de obras, gestión de convocatorias y reservas de eventos, mensajería en tiempo real, notificaciones push, rutas dinámicas y geolocalización en mapas, integración con sensores del dispositivo (acelerómetro, magnetómetro/giroscopio, GPS, luz) y consumo de APIs REST (Audius y validación QR).',
         stack: ['Kotlin', 'Android Studio', 'Firebase (Auth, Firestore, Cloud Messaging)', 'Google Maps & Directions API', 'REST / Kotlinx Serialization'],
-        links: []
+        links: [
+          { label: 'Código', url: 'https://github.com/PUJ-ICM-4013/Looksoon', icon: 'brand-github', primary: true }
+        ]
       }
     ]
   },
@@ -550,6 +563,7 @@ const EN: Texts = {
     items: [
       {
         id: 'knet',
+        image: 'assets/knet.png',
         icon: 'topology-star-3',
         title: 'KNET',
         subtitle: 'Knowledge Network & Event Technology',
@@ -566,6 +580,7 @@ const EN: Texts = {
       },
       {
         id: 'nisar',
+        image: 'assets/nova.jpg',
         icon: 'satellite',
         title: 'NISAR Hazard Watch',
         badge: 'Global Nominee · NASA Space Apps Challenge 2026',
@@ -574,11 +589,15 @@ const EN: Texts = {
           'Web explorer for radar evidence (NASA-ISRO NISAR L-band) that detects changes on the Earth’s surface through clouds and at night, and compares them with optical satellite imagery. Users can analyze measured cases (floods, InSAR earthquakes, wildfires, deforestation and landslides), run live queries on a 3D globe with more than 16,600 orbital frames, follow guided stories and explore results with the Nova assistant (Claude).',
         stack: ['TypeScript', 'React', 'CesiumJS', 'Three.js', 'Recharts', 'Zod', 'Railway', 'Modal', 'NASA NISAR / FIRMS APIs'],
         links: [
-          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true }
+          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-frontend', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-backend', icon: 'brand-github' },
+          { label: 'Model', url: 'https://github.com/NASA-NOVA-FRONTIER/nova-frontier-model', icon: 'brand-github' }
         ]
       },
       {
         id: 'vita',
+        image: 'assets/vita-transparent.png',
         icon: 'heart-handshake',
         title: 'VITA+',
         subtitle: 'Management and analytics web platform for older adults',
@@ -588,11 +607,14 @@ const EN: Texts = {
           'Web platform that strengthens information management and comprehensive follow-up in organizations that support older adults in the UPL Entrenubes area (Usme, Bogotá). It combines role-based dashboards, alerts, SMS OTP authentication, email validation, visual analytics, K-means profile segmentation and automatic PDF reporting.',
         stack: ['Angular 22', 'TypeScript', 'Apache ECharts', 'Java 17', 'Spring Boot 4', 'Spring Cloud Gateway', 'JWT', 'PostgreSQL (Supabase)', 'TextBee', 'Hunter API'],
         links: [
-          { label: 'Code', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github', primary: true }
+          { label: 'Demo', url: 'https://vita-plus.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github' }
         ]
       },
       {
         id: 'looksoon',
+        image: 'assets/looksoon-transparent.png',
         icon: 'music',
         title: 'Looksoon',
         subtitle: 'Social network and music event management',
@@ -601,7 +623,9 @@ const EN: Texts = {
         description:
           'Native Android app that connects artists, fans, venues and curators. It features role-based authentication, an interactive feed of works, open calls and event bookings, real-time messaging, push notifications, dynamic routes and map geolocation, device sensor integration (accelerometer, magnetometer/gyroscope, GPS, light) and REST API consumption (Audius and QR validation).',
         stack: ['Kotlin', 'Android Studio', 'Firebase (Auth, Firestore, Cloud Messaging)', 'Google Maps & Directions API', 'REST / Kotlinx Serialization'],
-        links: []
+        links: [
+          { label: 'Code', url: 'https://github.com/PUJ-ICM-4013/Looksoon', icon: 'brand-github', primary: true }
+        ]
       }
     ]
   },

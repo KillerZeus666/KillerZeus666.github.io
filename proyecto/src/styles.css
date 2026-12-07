@@ -34,7 +34,11 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-glow: 0 10px 34px rgba(127, 0, 178, 0.35);
   --header-h: 72px;
-  --container: 1140px;
+  --container: 1160px;
+
+  /* Movimiento: una sola curva y duración para todo el sitio */
+  --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+  --dur: 0.28s;
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Títulos estilo Cooper BT; Fraunces (Google Fonts, eje SOFT) es la alternativa web */
@@ -72,13 +76,28 @@ body {
   overflow-x: hidden;
 }
 
-img {
+img,
+svg {
   max-width: 100%;
   display: block;
 }
 
+/* Textos largos (correos, URLs, términos técnicos) nunca desbordan su contenedor */
+p,
+li,
+dd,
+dt,
+h1,
+h2,
+h3,
+h4,
+a {
+  overflow-wrap: break-word;
+}
+
 a {
   color: var(--blue-2);
+  transition: color var(--dur) var(--ease);
 }
 
 button,
@@ -138,7 +157,7 @@ h4,
   color: #0b0916;
   font-weight: 700;
   text-decoration: none;
-  transition: top 0.2s ease;
+  transition: top var(--dur) var(--ease);
 }
 
 .skip-link:focus {
@@ -153,8 +172,14 @@ main[id] {
 
 /* ---------- Layout ---------- */
 .container {
-  width: min(100% - 2.5rem, var(--container));
+  width: min(100% - clamp(1.75rem, 6vw, 3.5rem), var(--container));
   margin-inline: auto;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --container: 1280px;
+  }
 }
 
 .section {
@@ -211,6 +236,7 @@ main[id] {
 
 /* ---------- Botones ---------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -221,33 +247,60 @@ main[id] {
   border: 1.5px solid transparent;
   font-weight: 600;
   font-size: 0.97rem;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    background-position 0.5s var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
+.btn app-icon {
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover app-icon {
+  transform: translateX(2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* El degradado se desplaza hacia el azul al pasar el cursor */
 .btn-primary {
-  background: var(--grad-button);
+  background-image: linear-gradient(120deg, var(--purple) 0%, var(--purple-2) 45%, var(--lavender) 75%, var(--blue) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
   color: #fff;
   box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:hover {
+  background-position: 70% 50%;
   transform: translateY(-2px);
-  box-shadow: 0 14px 38px rgba(142, 34, 187, 0.5);
+  box-shadow: 0 14px 38px rgba(142, 34, 187, 0.5), 0 0 0 1px rgba(171, 73, 204, 0.4);
 }
 
 .btn-outline {
-  background: transparent;
+  background-color: transparent;
   border-color: var(--blue-2);
   color: var(--blue-2);
 }
 
 .btn-outline:hover {
-  background: var(--blue);
+  background-color: var(--blue);
   border-color: var(--blue);
   color: #0b0916;
   transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(30, 145, 237, 0.35);
 }
 
 .btn-sm {
@@ -260,6 +313,7 @@ main[id] {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 /* ---------- Íconos (set único: Tabler outline, trazo 1.75) ---------- */
@@ -274,7 +328,12 @@ main[id] {
   color: var(--lavender);
   background: rgba(127, 0, 178, 0.16);
   border: 1px solid rgba(171, 73, 204, 0.42);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .icon-tile.lg {
@@ -293,13 +352,25 @@ main[id] {
   background: rgba(255, 255, 255, 0.03);
   color: var(--muted);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .icon-link:hover {
   color: var(--blue-2);
   border-color: var(--blue-2);
   background: rgba(30, 145, 237, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(30, 145, 237, 0.22);
+}
+
+.icon-link:active {
+  transform: translateY(0) scale(0.94);
 }
 
 /* ---------- Tarjetas y chips ---------- */
@@ -310,9 +381,32 @@ main[id] {
   box-shadow: var(--shadow);
 }
 
+/* Elevación compartida por todas las tarjetas interactivas */
+.lift {
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(76, 161, 245, 0.14);
+}
+
+.lift:hover .icon-tile {
+  color: var(--blue-2);
+  border-color: var(--border-strong);
+  background: rgba(30, 145, 237, 0.12);
+  transform: scale(1.06);
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -321,6 +415,26 @@ main[id] {
   color: var(--text);
   background: rgba(30, 145, 237, 0.12);
   border: 1px solid rgba(76, 161, 245, 0.35);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.chip:hover {
+  background: rgba(127, 0, 178, 0.28);
+  border-color: var(--lavender);
+  transform: translateY(-1px);
+}
+
+/* Subrayado animado para enlaces de texto */
+.text-link {
+  color: var(--muted);
+  text-decoration: none;
+  background: linear-gradient(var(--blue-2), var(--blue-2)) 0 100% / 0 1.5px no-repeat;
+  transition: color var(--dur) var(--ease), background-size var(--dur) var(--ease);
+}
+
+.text-link:hover {
+  color: var(--text);
+  background-size: 100% 1.5px;
 }
 
 .chip-list {
@@ -331,15 +445,25 @@ main[id] {
 }
 
 /* ---------- Revelado al hacer scroll ---------- */
-.reveal-on-scroll {
+/* Se usa animation (no transition) para no interferir con los hover de cada tarjeta:
+   con fill-mode "backwards" el elemento vuelve a sus estilos normales al terminar. */
+.reveal-on-scroll:not(.is-visible) {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: none;
+  animation: reveal-up 0.7s var(--ease) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- Movimiento reducido ---------- */
@@ -357,8 +481,7 @@ main[id] {
     scroll-behavior: auto !important;
   }
 
-  .reveal-on-scroll {
+  .reveal-on-scroll:not(.is-visible) {
     opacity: 1;
-    transform: none;
   }
 }

@@ -42,7 +42,7 @@ textarea {
   background: var(--bg-2);
   color: var(--text);
   font-size: 1rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 textarea {
@@ -147,7 +147,7 @@ textarea[aria-invalid='true'] {
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 a.channel:hover {

@@ -17,6 +17,7 @@
 
 /* ----- Pestañas ----- */
 .tab-bar {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
@@ -27,7 +28,24 @@
   background: rgba(23, 19, 45, 0.8);
 }
 
+/* Indicador que se desliza bajo la pestaña activa */
+.tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 16px) / 3);
+  border-radius: 999px;
+  background: var(--grad-button);
+  box-shadow: 0 6px 18px rgba(127, 0, 178, 0.4);
+  transition: transform 0.38s var(--ease);
+  pointer-events: none;
+}
+
 .tab {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
   min-height: 44px;
   padding: 0.55rem 0.75rem;
   border: 0;
@@ -36,26 +54,44 @@
   color: var(--muted);
   font-weight: 600;
   font-size: 0.95rem;
+  line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.tab:hover {
+.tab:hover:not(.active) {
   color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .tab.active {
-  background: var(--grad-button);
   color: #fff;
-  box-shadow: 0 6px 18px rgba(127, 0, 178, 0.4);
 }
 
 .panel {
-  animation: fadeIn 0.35s ease-out;
+  animation: panelIn 0.42s var(--ease);
   border-radius: var(--radius-lg);
 }
 
-@keyframes fadeIn {
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Entrada escalonada de los elementos de cada panel */
+.panel .lift {
+  animation: itemIn 0.45s var(--ease) backwards;
+}
+
+.panel .lift:nth-child(2) { animation-delay: 0.04s; }
+.panel .lift:nth-child(3) { animation-delay: 0.08s; }
+.panel .lift:nth-child(4) { animation-delay: 0.12s; }
+.panel .lift:nth-child(5) { animation-delay: 0.16s; }
+.panel .lift:nth-child(n + 6) { animation-delay: 0.2s; }
+
+@keyframes itemIn {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -183,17 +219,6 @@
   border-radius: var(--radius);
   background: rgba(23, 19, 45, 0.75);
   border: 1px solid var(--border);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.interest:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
-}
-
-.interest:hover .icon-tile {
-  color: var(--blue-2);
-  border-color: var(--border-strong);
 }
 
 /* ----- Responsive ----- */

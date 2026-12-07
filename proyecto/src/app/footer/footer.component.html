@@ -12,7 +12,7 @@
       <h2 class="footer-title">{{ t.footer.navigation }}</h2>
       <ul>
         <li *ngFor="let id of sectionIds">
-          <a [href]="'#' + id">{{ t.nav.links[id] }}</a>
+          <a class="text-link" [href]="'#' + id">{{ t.nav.links[id] }}</a>
         </li>
       </ul>
     </nav>
@@ -35,7 +35,7 @@
 
   <div class="container footer-bottom">
     <p>&copy; {{ year }} Katheryn Guasca. {{ t.footer.rights }}</p>
-    <a href="#home" class="to-top">
+    <a href="#home" class="to-top text-link">
       <app-icon name="arrow-up" [size]="16"></app-icon> {{ t.footer.backToTop }}
     </a>
   </div>

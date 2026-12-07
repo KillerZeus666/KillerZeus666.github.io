@@ -1,12 +1,12 @@
 <div class="section container" *ngIf="texts$ | async as t">
-  <header class="section-head center">
+  <header class="section-head center" appReveal>
     <p class="eyebrow">{{ t.contact.eyebrow }}</p>
     <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
     <p class="section-lead">{{ t.contact.lead }}</p>
   </header>
 
   <div class="contact-grid">
-    <form #f="ngForm" class="contact-form card" (ngSubmit)="sendMessage(f)" novalidate>
+    <form #f="ngForm" appReveal class="contact-form card" (ngSubmit)="sendMessage(f)" novalidate>
       <h3 class="form-title">{{ t.contact.formTitle }}</h3>
 
       <div class="field">
@@ -87,7 +87,7 @@
       </div>
     </form>
 
-    <div class="channels">
+    <div class="channels" [appReveal]="1">
       <h3 class="channels-title">{{ t.contact.channelsTitle }}</h3>
       <ul class="channel-list">
         <li *ngFor="let c of t.contact.cards">
