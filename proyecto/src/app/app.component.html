@@ -1,9 +1,13 @@
+<a class="skip-link" href="#main">{{ (texts$ | async)?.nav?.skip }}</a>
+
 <app-header></app-header>
 
-<section id="home"><app-about></app-about></section>
-<section id="about"><app-home></app-home></section>
-<section id="skills"><app-skills></app-skills></section>
-<section id="projects"><app-projects></app-projects></section>
-<section id="contact"><app-contact></app-contact></section>
+<main id="main" tabindex="-1">
+  <section id="home" aria-label="Katheryn Guasca"><app-hero></app-hero></section>
+  <section id="about" aria-labelledby="about-title"><app-about></app-about></section>
+  <section id="skills" aria-labelledby="skills-title"><app-skills></app-skills></section>
+  <section id="projects" aria-labelledby="projects-title"><app-projects></app-projects></section>
+  <section id="contact" aria-labelledby="contact-title"><app-contact></app-contact></section>
+</main>
 
 <app-footer></app-footer>

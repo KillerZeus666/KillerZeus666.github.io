@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.projects-grid > li {
+  display: flex;
+}
+
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1.6rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Franja superior con el degradado de marca */
+.project::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad-brand);
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(76, 161, 245, 0.2);
+}
+
+.project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.project-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--grad-brand);
+  color: #fff;
+  font-size: 1.3rem;
+  box-shadow: 0 8px 20px rgba(127, 0, 178, 0.4);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  color: #fff;
+  background: rgba(127, 0, 178, 0.38);
+  border: 1px solid rgba(171, 73, 204, 0.6);
+}
+
+.badge i {
+  color: #ffd166;
+}
+
+.project-title {
+  font-size: 1.45rem;
+}
+
+.project-subtitle {
+  margin-top: 0.2rem;
+  color: var(--blue-2);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.project-description {
+  margin: 0.9rem 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stack {
+  margin-top: auto;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .project {
+    padding: 1.25rem;
+  }
+
+  .project-top {
+    flex-direction: column;
+  }
+
+  .badge {
+    text-align: left;
+  }
+}

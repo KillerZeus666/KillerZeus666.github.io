@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "aos": "^2.3.4",
-    "emailjs-com": "^3.2.0"
-  }
-}

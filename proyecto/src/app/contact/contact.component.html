@@ -1,40 +1,121 @@
-<section class="contact-section" id="contact">
-  <div class="contact-container">
-    <!-- Formulario -->
-    <div class="contact-form-column">
-      <h2 class="contact-title">{{ texts.title }}</h2>
-      <form (ngSubmit)="sendMessage()" class="contact-form">
-        <input
-          type="text"
-          [placeholder]="texts.namePlaceholder"
-          [(ngModel)]="contact.name"
-          name="name"
-          required />
-        <input
-          type="email"
-          [placeholder]="texts.emailPlaceholder"
-          [(ngModel)]="contact.email"
-          name="email"
-          required />
-        <textarea
-          [placeholder]="texts.messagePlaceholder"
-          [(ngModel)]="contact.message"
-          name="message"
-          rows="4"
-          required></textarea>
-        <button type="submit">{{ texts.button }}</button>
-      </form>
-    </div>
+<div class="section container" *ngIf="texts$ | async as t">
+  <header class="section-head center">
+    <p class="eyebrow">{{ t.contact.eyebrow }}</p>
+    <h2 id="contact-title" class="section-title">{{ t.contact.title }}</h2>
+    <p class="section-lead">{{ t.contact.lead }}</p>
+  </header>
 
-    <!-- Tarjetas -->
-    <div class="contact-cards-column">
-      <div class="info-card" *ngFor="let card of texts.cards">
-        <i [class]="card.icon"></i>
-        <div>
-          <h4>{{ card.title }}</h4>
-          <p>{{ card.subtitle }}</p>
-        </div>
+  <div class="contact-grid">
+    <form #f="ngForm" class="contact-form card" (ngSubmit)="sendMessage(f)" novalidate>
+      <h3 class="form-title">{{ t.contact.formTitle }}</h3>
+
+      <div class="field">
+        <label for="contact-name">{{ t.contact.labels.name }}</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          [placeholder]="t.contact.placeholders.name"
+          [(ngModel)]="contact.name"
+          #name="ngModel"
+          required
+          maxlength="100"
+          [attr.aria-invalid]="showError(name) ? 'true' : null"
+          [attr.aria-describedby]="showError(name) ? 'contact-name-error' : null"
+        />
+        <p *ngIf="showError(name)" id="contact-name-error" class="error">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ t.contact.errors.name }}
+        </p>
       </div>
+
+      <div class="field">
+        <label for="contact-email">{{ t.contact.labels.email }}</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          [placeholder]="t.contact.placeholders.email"
+          [(ngModel)]="contact.email"
+          #email="ngModel"
+          required
+          [pattern]="emailPattern"
+          maxlength="150"
+          [attr.aria-invalid]="showError(email) ? 'true' : null"
+          [attr.aria-describedby]="showError(email) ? 'contact-email-error' : null"
+        />
+        <p *ngIf="showError(email)" id="contact-email-error" class="error">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          {{ email.errors?.['required'] ? t.contact.errors.emailRequired : t.contact.errors.emailInvalid }}
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="contact-message">{{ t.contact.labels.message }}</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="5"
+          [placeholder]="t.contact.placeholders.message"
+          [(ngModel)]="contact.message"
+          #message="ngModel"
+          required
+          minlength="10"
+          maxlength="2000"
+          [attr.aria-invalid]="showError(message) ? 'true' : null"
+          [attr.aria-describedby]="showError(message) ? 'contact-message-error' : null"
+        ></textarea>
+        <p *ngIf="showError(message)" id="contact-message-error" class="error">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ t.contact.errors.message }}
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary submit" [disabled]="sending">
+        <i class="fa-solid" [class.fa-paper-plane]="!sending" [class.fa-spinner]="sending" [class.fa-spin]="sending" aria-hidden="true"></i>
+        {{ sending ? t.contact.sending : t.contact.submit }}
+      </button>
+
+      <div class="status" role="status" aria-live="polite">
+        <p *ngIf="status === 'success'" class="status-msg success">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ t.contact.success }}
+        </p>
+        <p *ngIf="status === 'error'" class="status-msg failure">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ t.contact.failure }}
+        </p>
+      </div>
+    </form>
+
+    <div class="channels">
+      <h3 class="channels-title">{{ t.contact.channelsTitle }}</h3>
+      <ul class="channel-list">
+        <li *ngFor="let c of t.contact.cards">
+          <a
+            *ngIf="c.href; else staticCard"
+            class="channel"
+            [href]="c.href"
+            [attr.target]="c.external ? '_blank' : null"
+            [attr.rel]="c.external ? 'noopener noreferrer' : null"
+          >
+            <span class="channel-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+            <span class="channel-text">
+              <strong>{{ c.title }}</strong>
+              <span>{{ c.subtitle }}</span>
+            </span>
+            <i class="fa-solid fa-arrow-right channel-arrow" aria-hidden="true"></i>
+          </a>
+          <ng-template #staticCard>
+            <div class="channel">
+              <span class="channel-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+              <span class="channel-text">
+                <strong>{{ c.title }}</strong>
+                <span>{{ c.subtitle }}</span>
+              </span>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
     </div>
   </div>
-</section>
+</div>

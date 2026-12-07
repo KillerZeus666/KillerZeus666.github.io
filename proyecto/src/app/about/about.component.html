@@ -1,56 +1,107 @@
-<div class="about-container">
-  <div class="about-content">
-    <!-- TEXTO A LA IZQUIERDA -->
-    <div class="about-text fade-in-up fade-delay-1">
-      <h1 class="fade-in-up fade-delay-1">{{ texts.hi }}</h1>
-      <div class="fade-in-up fade-delay-2">
-        <h2 class="typing-text">{{ texts.student }}</h2>
-      </div>
-      <p class="fade-in-up fade-delay-3">{{ texts.description }}</p>
+<div class="section container" *ngIf="texts$ | async as t">
+  <div class="about-grid">
+    <div class="about-intro">
+      <header class="section-head">
+        <p class="eyebrow">{{ t.about.eyebrow }}</p>
+        <h2 id="about-title" class="section-title">{{ t.about.title }}</h2>
+        <p class="section-lead">{{ t.about.lead }}</p>
+      </header>
 
-      <div class="socials fade-in-up fade-delay-3">
-        <span>{{ texts.follow }}</span>
-        <a href="https://github.com/KillerZeus666" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-      </div>
-
-      <div class="buttons fade-in-up fade-delay-4">
-        <button class="action-button"><i class="fas fa-folder-open"></i> {{ texts.projects }}</button>
-        <button class="action-button"><i class="fas fa-certificate"></i> {{ texts.certifications }}</button>
-      </div>
-
-      <div class="quick-stats fade-in-up fade-delay-4">
-        <h3>{{ texts.statsTitle }}</h3>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <i class="fas fa-code"></i>
-            <p>{{ texts.stat1 }}</p>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-language"></i>
-            <p>{{ texts.stat2 }}</p>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-book"></i>
-            <p>{{ texts.stat3 }}</p>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-laptop-code"></i>
-            <p>{{ texts.stat4 }}</p>
-          </div>
-        </div>
+      <div class="lottie" aria-hidden="true">
+        <dotlottie-player
+          src="https://lottie.host/5003d4a0-b475-4dde-9629-d7bd9c9133b2/qDnqnuP1JM.lottie"
+          background="transparent"
+          speed="1"
+          style="width: 100%; height: 100%"
+          loop
+          [attr.autoplay]="reduceMotion ? null : ''"
+        ></dotlottie-player>
       </div>
     </div>
 
-    <!-- IMAGEN A LA DERECHA -->
-    <div class="about-image fade-in-up fade-delay-2">
-      <div class="image-wrapper">
-        <img src="https://i.postimg.cc/fTG80Z1n/photo-2025-06-28-10-33-23.jpg" alt="Foto de Katheryn" class="profile-pic" />
-        <img src="https://i.postimg.cc/Rh7GDDph/da.png" class="icon top-icon" alt="DA" />
-        <img src="https://i.postimg.cc/Y94sb8wL/Spring.png" class="icon right-icon" alt="Spring" />
-        <img src="https://i.postimg.cc/3RPb6pKS/C.png" class="icon bottom-icon" alt="C" />
-        <img src="https://i.postimg.cc/d0Nf2pgK/ava.png" class="icon left-icon" alt="Java" />
+    <div class="about-tabs">
+      <div class="tab-bar" role="tablist" [attr.aria-label]="t.about.tabsLabel" (keydown)="onTabKeydown($event)">
+        <button
+          *ngFor="let tab of tabs"
+          #tabButton
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="'tab-' + tab"
+          [attr.aria-controls]="'panel-' + tab"
+          [attr.aria-selected]="activeTab === tab"
+          [attr.tabindex]="activeTab === tab ? 0 : -1"
+          [class.active]="activeTab === tab"
+          (click)="setTab(tab)"
+        >{{ t.about.tabs[tab] }}</button>
+      </div>
+
+      <!-- PERFIL -->
+      <div
+        *ngIf="activeTab === 'profile'"
+        id="panel-profile"
+        role="tabpanel"
+        aria-labelledby="tab-profile"
+        tabindex="0"
+        class="panel"
+      >
+        <dl class="profile-list">
+          <div class="profile-row" *ngFor="let row of t.about.profile">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- TRAYECTORIA -->
+      <div
+        *ngIf="activeTab === 'journey'"
+        id="panel-journey"
+        role="tabpanel"
+        aria-labelledby="tab-journey"
+        tabindex="0"
+        class="panel"
+      >
+        <h3 class="timeline-title">
+          <i class="fa-solid fa-briefcase" aria-hidden="true"></i> {{ t.about.experienceTitle }}
+        </h3>
+        <ol class="timeline">
+          <li class="timeline-item" *ngFor="let item of t.about.experience">
+            <span class="timeline-year">{{ item.year }}</span>
+            <h4 class="timeline-heading">{{ item.title }}</h4>
+            <ul *ngIf="item.items?.length" class="timeline-points">
+              <li *ngFor="let p of item.items">{{ p }}</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 class="timeline-title">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{ t.about.educationTitle }}
+        </h3>
+        <ol class="timeline">
+          <li class="timeline-item" *ngFor="let item of t.about.education">
+            <span class="timeline-year">{{ item.year }}</span>
+            <h4 class="timeline-heading">{{ item.title }}</h4>
+            <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- INTERESES -->
+      <div
+        *ngIf="activeTab === 'interests'"
+        id="panel-interests"
+        role="tabpanel"
+        aria-labelledby="tab-interests"
+        tabindex="0"
+        class="panel"
+      >
+        <ul class="interests">
+          <li class="interest" *ngFor="let item of t.about.interests">
+            <span class="interest-icon" aria-hidden="true">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

@@ -1,56 +1,59 @@
-<header class="navbar">
-    <div class="logo-container">
-    <img src="https://i.postimg.cc/fTG80Z1n/photo-2025-06-28-10-33-23.jpg" alt="Foto de Katheryn" class="profile-pic" />
+<header class="navbar" [class.scrolled]="scrolled" *ngIf="texts$ | async as t">
+  <div class="navbar-inner container">
+    <a class="brand" href="#home" (click)="closeMenu()" [attr.aria-label]="'Katheryn Guasca · ' + t.nav.links.home">
+      <img src="assets/imgkt.jpg" alt="" class="brand-photo" width="40" height="40" />
+      <span class="brand-text">
+        <span class="brand-name">Katheryn <span class="gradient-text">Guasca</span></span>
+        <span class="brand-role">Full-Stack & Cloud · {{ language === 'es' ? 'Datos' : 'Data' }} & BI</span>
+      </span>
+    </a>
 
-    <div class="logo-with-name">
-      <img src="https://i.postimg.cc/dVCshRf6/Chat-GPT-Image-Jul-1-2025-11-26-08-AM-removebg-preview.png"
-          alt="Logo KG" class="logo-img" />
-      <div class="name-animated">
-        <span class="name1">Katheryn</span>
-        <span class="name2">Guasca</span>
+    <nav id="primary-nav" class="nav" [class.open]="menuOpen" [attr.aria-label]="t.nav.primary">
+      <ul class="nav-list">
+        <li *ngFor="let id of sectionIds">
+          <a
+            [href]="'#' + id"
+            class="nav-link"
+            [class.active]="activeId === id"
+            [attr.aria-current]="activeId === id ? 'true' : null"
+            (click)="closeMenu()"
+          >{{ t.nav.links[id] }}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <div class="lang-toggle" role="group" [attr.aria-label]="t.nav.language">
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="language === 'es'"
+          [attr.aria-pressed]="language === 'es'"
+          (click)="setLanguage('es')"
+          lang="es"
+          aria-label="Español"
+        >ES</button>
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="language === 'en'"
+          [attr.aria-pressed]="language === 'en'"
+          (click)="setLanguage('en')"
+          lang="en"
+          aria-label="English"
+        >EN</button>
       </div>
-    </div>
 
-    <button class="menu-toggle" (click)="toggleMenu()">☰</button>
-  </div>
-
-
-  <nav class="nav-links" [class.open]="menuOpen">
-    <a href="#home">{{ navTexts.inicio }}</a>
-    <a href="#about">{{ navTexts.sobreMi }}</a>
-    <a href="#skills">{{ navTexts.habilidades }}</a>
-    <a href="#projects">{{ navTexts.proyectos }}</a>
-    <a href="#contact">{{ navTexts.contacto }}</a>
-
-    <!-- Íconos redes móviles -->
-    <div class="social-icons-mobile">
-      <a href="https://linkedin.com/in/tuusuario" target="_blank"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/KillerZeus666" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="https://wa.me/573013442915" target="_blank"><i class="fab fa-whatsapp"></i></a>
-    </div>
-
-    <!-- Selector de idioma en móvil -->
-    <div class="language-switcher-mobile">
-      <select [value]="language" (change)="changeLanguage($event)">
-        <option value="es">ES</option>
-        <option value="en">EN</option>
-      </select>
-    </div>
-  </nav>
-
-  <!-- Iconos y selector en escritorio -->
-  <div class="right-end desktop">
-    <div class="social-icons">
-      <a href="https://linkedin.com/in/tuusuario" target="_blank"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/KillerZeus666" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="https://wa.me/573013442915" target="_blank"><i class="fab fa-whatsapp"></i></a>
-    </div>
-
-    <div class="language-switcher">
-      <select [value]="language" (change)="changeLanguage($event)">
-        <option value="es">ES</option>
-        <option value="en">EN</option>
-      </select>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="primary-nav"
+        [attr.aria-expanded]="menuOpen"
+        [attr.aria-label]="menuOpen ? t.nav.closeMenu : t.nav.openMenu"
+        (click)="toggleMenu()"
+      >
+        <i class="fa-solid" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </header>

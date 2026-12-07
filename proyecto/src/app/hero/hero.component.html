@@ -1,0 +1,74 @@
+<div class="hero container" *ngIf="texts$ | async as t">
+  <div class="hero-text">
+    <p class="greeting enter enter-1">{{ t.hero.greeting }}</p>
+    <h1 class="name enter enter-1">
+      Katheryn <span class="gradient-text">Guasca</span>
+    </h1>
+
+    <!-- El texto completo reserva el espacio, así el efecto de escritura nunca se corta ni mueve el layout -->
+    <p class="role enter enter-2">
+      <span class="visually-hidden">{{ t.hero.role }}</span>
+      <span class="role-ghost" aria-hidden="true">{{ t.hero.role }}<span class="caret"></span></span>
+      <span class="role-typed" aria-hidden="true">{{ typed }}<span class="caret"></span></span>
+    </p>
+
+    <p class="summary enter enter-3">{{ t.hero.summary }}</p>
+
+    <div class="cta enter enter-3">
+      <a href="#projects" class="btn btn-primary">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> {{ t.hero.ctaProjects }}
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> {{ t.hero.ctaContact }}
+      </a>
+    </div>
+
+    <div class="socials enter enter-4">
+      <span class="socials-label">{{ t.hero.socialLabel }}</span>
+      <a class="icon-link" [href]="links.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a class="icon-link" [href]="'mailto:' + links.email" [attr.aria-label]="'Email: ' + links.email">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      </a>
+      <a class="icon-link" [href]="links.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual enter enter-2">
+    <div class="photo-frame">
+      <img
+        src="assets/imgkt.jpg"
+        [alt]="t.hero.imageAlt"
+        class="photo"
+        width="320"
+        height="320"
+        fetchpriority="high"
+      />
+      <span class="orbit orbit-1" aria-hidden="true">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="28" height="28" />
+      </span>
+      <span class="orbit orbit-2" aria-hidden="true">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="28" height="28" />
+      </span>
+      <span class="orbit orbit-3" aria-hidden="true">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="" width="28" height="28" />
+      </span>
+      <span class="orbit orbit-4" aria-hidden="true">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="28" height="28" />
+      </span>
+    </div>
+  </div>
+
+  <div class="stats enter enter-4">
+    <h2 class="visually-hidden">{{ t.hero.statsTitle }}</h2>
+    <ul class="stats-grid">
+      <li class="stat" *ngFor="let s of t.hero.stats">
+        <span class="stat-value gradient-text">{{ s.value }}</span>
+        <span class="stat-label">{{ s.label }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

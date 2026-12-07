@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 import { AboutComponent } from './about.component';
 
@@ -8,7 +9,8 @@ describe('AboutComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AboutComponent]
+      declarations: [AboutComponent],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA]
     });
     fixture = TestBed.createComponent(AboutComponent);
     component = fixture.componentInstance;
@@ -17,5 +19,12 @@ describe('AboutComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should move between tabs with the arrow keys', () => {
+    component.onTabKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(component.activeTab).toBe('journey');
+    component.onTabKeydown(new KeyboardEvent('keydown', { key: 'End' }));
+    expect(component.activeTab).toBe('interests');
   });
 });

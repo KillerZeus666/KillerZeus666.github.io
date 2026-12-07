@@ -1,99 +1,71 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, ElementRef } from '@angular/core';
+import { NgForm, NgModel } from '@angular/forms';
+import emailjs from 'emailjs-com';
 import { LanguageService } from '../services/language.service';
-import { Subscription } from 'rxjs';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+
+const EMAILJS = {
+  serviceId: 'service_c6qnibg',
+  templateId: 'template_1yuygs8',
+  publicKey: 'z4-ZZOYLGUkLzk0ph'
+};
 
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
-export class ContactComponent implements OnInit, OnDestroy {
-  language: string = 'es';
-  languageSubscription!: Subscription;
+export class ContactComponent {
+  readonly texts$ = this.languageService.texts$;
+  readonly emailPattern = '^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$';
 
-  contact = {
-    name: '',
-    email: '',
-    message: ''
-  };
+  contact = { name: '', email: '', message: '' };
+  sending = false;
+  status: 'success' | 'error' | null = null;
+  private submitted = false;
 
-  texts = {
-    title: '',
-    namePlaceholder: '',
-    emailPlaceholder: '',
-    messagePlaceholder: '',
-    button: '',
-    cards: [
-      { icon: 'fab fa-github', title: '', subtitle: '' },
-      { icon: 'fas fa-phone-alt', title: '', subtitle: '' },
-      { icon: 'fab fa-instagram', title: '', subtitle: '' },
-      { icon: 'fas fa-envelope', title: '', subtitle: '' }
-    ]
-  };
+  constructor(
+    private readonly languageService: LanguageService,
+    private readonly host: ElementRef<HTMLElement>
+  ) {}
 
-  constructor(private languageService: LanguageService) {}
-
-  ngOnInit() {
-    this.languageSubscription = this.languageService.language$.subscribe(lang => {
-      this.language = lang;
-      this.updateTexts(lang);
-    });
-    this.updateTexts(this.languageService.getLanguage());
+  showError(control: NgModel): boolean {
+    return !!control.invalid && (!!control.touched || this.submitted);
   }
 
-  ngOnDestroy() {
-    if (this.languageSubscription) {
-      this.languageSubscription.unsubscribe();
+  async sendMessage(form: NgForm): Promise<void> {
+    this.submitted = true;
+    this.status = null;
+
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      // Lleva el foco al primer campo con error
+      setTimeout(() => this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
     }
-  }
 
-  sendMessage() {
-    const templateParams = {
-      name: this.contact.name,     
-      title: this.contact.email,     
-      message: this.contact.message   
-    };
-
-    emailjs.send('service_c6qnibg', 'template_1yuygs8', templateParams, 'z4-ZZOYLGUkLzk0ph')
-      .then((response: EmailJSResponseStatus) => {
-        alert(this.language === 'en' ? 'Message sent successfully! ✨' : '¡Mensaje enviado con éxito! ✨');
-        this.contact = { name: '', email: '', message: '' };
-      }, (error) => {
-        console.error('EmailJS Error:', error);
-        alert(this.language === 'en' ? 'Something went wrong. Please try again.' : 'Hubo un error. Intenta nuevamente.');
-      });
-  }
-
-  private updateTexts(lang: string) {
-    if (lang === 'en') {
-      this.texts = {
-        title: 'Contact Me',
-        namePlaceholder: 'Name',
-        emailPlaceholder: 'Email',
-        messagePlaceholder: 'Message',
-        button: 'Send',
-        cards: [
-          { icon: 'fab fa-github', title: 'GitHub', subtitle: 'Explore my code & projects' },
-          { icon: 'fas fa-phone-alt', title: 'Phone', subtitle: '+57 301 344 2915' },
-          { icon: 'fab fa-instagram', title: 'Instagram', subtitle: 'My visual journal & life updates' },
-          { icon: 'fas fa-envelope', title: 'Email', subtitle: 'katheryng2017@gmail.com' }
-        ]
-      };
-    } else {
-      this.texts = {
-        title: 'Contáctame',
-        namePlaceholder: 'Nombre',
-        emailPlaceholder: 'Correo electrónico',
-        messagePlaceholder: 'Mensaje',
-        button: 'Enviar',
-        cards: [
-          { icon: 'fab fa-github', title: 'GitHub', subtitle: 'Explora mis proyectos' },
-          { icon: 'fas fa-phone-alt', title: 'Teléfono', subtitle: '+57 301 344 2915' },
-          { icon: 'fab fa-instagram', title: 'Instagram', subtitle: 'Mi diario visual y actualizaciones' },
-          { icon: 'fas fa-envelope', title: 'Correo', subtitle: 'katheryng2017@gmail.com' }
-        ]
-      };
+    this.sending = true;
+    try {
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        {
+          name: this.contact.name.trim(),
+          // "title" se mantiene por compatibilidad con la plantilla actual de EmailJS
+          title: this.contact.email.trim(),
+          email: this.contact.email.trim(),
+          message: this.contact.message.trim()
+        },
+        EMAILJS.publicKey
+      );
+      this.status = 'success';
+      this.submitted = false;
+      form.resetForm();
+      this.contact = { name: '', email: '', message: '' };
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      this.status = 'error';
+    } finally {
+      this.sending = false;
     }
   }
 }
