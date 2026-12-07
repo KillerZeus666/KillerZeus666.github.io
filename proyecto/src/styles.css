@@ -37,7 +37,8 @@
   --container: 1140px;
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  /* Títulos estilo Cooper BT; Fraunces (Google Fonts, eje SOFT) es la alternativa web */
+  --font-display: 'Cooper BT', 'Cooper', 'Fraunces', Georgia, serif;
 
   color-scheme: dark;
 }
@@ -67,6 +68,7 @@ body {
     radial-gradient(900px 700px at 50% 110%, rgba(142, 34, 187, 0.16), transparent 60%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'SOFT' 100;
   overflow-x: hidden;
 }
 
@@ -90,10 +92,15 @@ select {
 h1,
 h2,
 h3,
-h4 {
+h4,
+.font-display {
   font-family: var(--font-display);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  /* Suaviza Fraunces para acercarlo a las formas redondeadas de Cooper */
+  font-variation-settings: 'SOFT' 100;
+  font-optical-sizing: auto;
 }
 
 ::selection {
@@ -255,25 +262,44 @@ main[id] {
   transform: none;
 }
 
+/* ---------- Íconos (set único: Tabler outline, trazo 1.75) ---------- */
+/* Mosaico estándar: mismo tamaño, radio, borde y color en toda la página */
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--lavender);
+  background: rgba(127, 0, 178, 0.16);
+  border: 1px solid rgba(171, 73, 204, 0.42);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-tile.lg {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
 .icon-link {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
-  color: var(--text);
-  font-size: 1.15rem;
+  color: var(--muted);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .icon-link:hover {
-  background: var(--purple);
-  border-color: var(--lavender);
-  color: #fff;
-  transform: translateY(-2px);
+  color: var(--blue-2);
+  border-color: var(--blue-2);
+  background: rgba(30, 145, 237, 0.1);
 }
 
 /* ---------- Tarjetas y chips ---------- */

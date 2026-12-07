@@ -8,7 +8,7 @@
   <ul class="groups">
     <li class="group card" *ngFor="let g of t.skills.groups">
       <h3 class="group-title">
-        <span class="group-icon" aria-hidden="true"><i [class]="g.icon"></i></span>
+        <span class="icon-tile"><app-icon [name]="g.icon"></app-icon></span>
         {{ g.title }}
       </h3>
       <ul class="chip-list">
@@ -20,7 +20,7 @@
   <h3 class="competencies-title">{{ t.skills.competenciesTitle }}</h3>
   <ul class="competencies">
     <li class="competency" *ngFor="let c of t.skills.competencies">
-      <span class="competency-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+      <span class="icon-tile"><app-icon [name]="c.icon"></app-icon></span>
       <div>
         <h4>{{ c.title }}</h4>
         <p>{{ c.description }}</p>

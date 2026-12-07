@@ -27,18 +27,9 @@
   margin-bottom: 1rem;
 }
 
-.group-icon,
-.competency-icon {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--grad-button);
-  color: #fff;
-  font-size: 1rem;
-  box-shadow: 0 6px 16px rgba(127, 0, 178, 0.35);
+.group:hover .icon-tile {
+  color: var(--blue-2);
+  border-color: var(--border-strong);
 }
 
 .competencies-title {
@@ -61,13 +52,6 @@
   border-radius: var(--radius);
   background: rgba(23, 19, 45, 0.75);
   border: 1px solid var(--border);
-}
-
-.competency-icon {
-  background: rgba(30, 145, 237, 0.16);
-  color: var(--blue-2);
-  box-shadow: none;
-  border: 1px solid rgba(76, 161, 245, 0.35);
 }
 
 .competency h4 {

@@ -1,3 +1,4 @@
+import { IconComponent } from '../icon/icon.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SkillsComponent } from './skills.component';
@@ -47,7 +48,7 @@ describe('SkillsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SkillsComponent]
+      declarations: [SkillsComponent, IconComponent]
     });
     fixture = TestBed.createComponent(SkillsComponent);
     component = fixture.componentInstance;

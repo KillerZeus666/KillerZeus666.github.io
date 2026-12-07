@@ -97,8 +97,18 @@ textarea[aria-invalid='true'] {
   font-size: 0.93rem;
 }
 
-.status-msg i {
-  margin-top: 0.2rem;
+.status-msg app-icon {
+  margin-top: 0.1rem;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .success {
@@ -145,16 +155,9 @@ a.channel:hover {
   transform: translateX(4px);
 }
 
-.channel-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--grad-button);
-  color: #fff;
-  font-size: 1.15rem;
+a.channel:hover .icon-tile {
+  color: var(--blue-2);
+  border-color: var(--border-strong);
 }
 
 .channel-text {

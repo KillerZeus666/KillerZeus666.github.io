@@ -63,12 +63,13 @@
         class="panel"
       >
         <h3 class="timeline-title">
-          <i class="fa-solid fa-briefcase" aria-hidden="true"></i> {{ t.about.experienceTitle }}
+          <span class="icon-tile"><app-icon name="briefcase"></app-icon></span> {{ t.about.experienceTitle }}
         </h3>
         <ol class="timeline">
           <li class="timeline-item" *ngFor="let item of t.about.experience">
             <span class="timeline-year">{{ item.year }}</span>
             <h4 class="timeline-heading">{{ item.title }}</h4>
+            <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
             <ul *ngIf="item.items?.length" class="timeline-points">
               <li *ngFor="let p of item.items">{{ p }}</li>
             </ul>
@@ -76,7 +77,7 @@
         </ol>
 
         <h3 class="timeline-title">
-          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{ t.about.educationTitle }}
+          <span class="icon-tile"><app-icon name="school"></app-icon></span> {{ t.about.educationTitle }}
         </h3>
         <ol class="timeline">
           <li class="timeline-item" *ngFor="let item of t.about.education">
@@ -98,7 +99,7 @@
       >
         <ul class="interests">
           <li class="interest" *ngFor="let item of t.about.interests">
-            <span class="interest-icon" aria-hidden="true">{{ item.icon }}</span>
+            <span class="icon-tile lg"><app-icon [name]="item.icon" [size]="22"></app-icon></span>
             <span>{{ item.label }}</span>
           </li>
         </ul>

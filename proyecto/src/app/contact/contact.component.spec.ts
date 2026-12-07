@@ -1,3 +1,4 @@
+import { IconComponent } from '../icon/icon.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,7 @@ describe('ContactComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [FormsModule],
-      declarations: [ContactComponent]
+      declarations: [ContactComponent, IconComponent]
     });
     fixture = TestBed.createComponent(ContactComponent);
     component = fixture.componentInstance;

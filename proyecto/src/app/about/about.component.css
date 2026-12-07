@@ -97,10 +97,6 @@
   margin: 0.5rem 0 1rem;
 }
 
-.timeline-title i {
-  color: var(--lavender);
-}
-
 .timeline-title:not(:first-child) {
   margin-top: 2rem;
 }
@@ -195,8 +191,9 @@
   transform: translateY(-3px);
 }
 
-.interest-icon {
-  font-size: 1.8rem;
+.interest:hover .icon-tile {
+  color: var(--blue-2);
+  border-color: var(--border-strong);
 }
 
 /* ----- Responsive ----- */

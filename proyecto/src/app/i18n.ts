@@ -1,3 +1,5 @@
+import { IconName } from './icon/icons';
+
 export type Lang = 'es' | 'en';
 export type SectionId = 'home' | 'about' | 'skills' | 'projects' | 'contact';
 
@@ -19,17 +21,17 @@ export interface TimelineItem {
 export interface ProjectLink {
   label: string;
   url: string;
-  icon: string;
+  icon: IconName;
   primary?: boolean;
 }
 
 export interface Project {
   id: string;
-  icon: string;
+  icon: IconName;
   title: string;
   subtitle?: string;
   badge: string;
-  badgeIcon: string;
+  badgeIcon: IconName;
   description: string;
   stack: string[];
   links: ProjectLink[];
@@ -49,6 +51,8 @@ export interface Texts {
     greeting: string;
     name: string;
     role: string;
+    currentLabel: string;
+    currentRole: string;
     summary: string;
     ctaProjects: string;
     ctaContact: string;
@@ -68,15 +72,15 @@ export interface Texts {
     experience: TimelineItem[];
     educationTitle: string;
     education: TimelineItem[];
-    interests: { icon: string; label: string }[];
+    interests: { icon: IconName; label: string }[];
   };
   skills: {
     eyebrow: string;
     title: string;
     lead: string;
-    groups: { icon: string; title: string; items: string[] }[];
+    groups: { icon: IconName; title: string; items: string[] }[];
     competenciesTitle: string;
-    competencies: { icon: string; title: string; description: string }[];
+    competencies: { icon: IconName; title: string; description: string }[];
   };
   projects: {
     eyebrow: string;
@@ -99,7 +103,7 @@ export interface Texts {
     success: string;
     failure: string;
     channelsTitle: string;
-    cards: { icon: string; title: string; subtitle: string; href?: string; external?: boolean }[];
+    cards: { icon: IconName; title: string; subtitle: string; href?: string; external?: boolean }[];
   };
   footer: {
     tagline: string;
@@ -114,7 +118,7 @@ const ES: Texts = {
   meta: {
     title: 'Katheryn Guasca · Ingeniera de Sistemas · Full-Stack & Cloud / Datos & BI',
     description:
-      'Portafolio de Katheryn Guasca, Ingeniera de Sistemas (Pontificia Universidad Javeriana) enfocada en Full-Stack & Cloud y Datos & BI. Ganadora del Accenture Reinvention Hackathon y Global Nominee del NASA Space Apps Challenge 2026.',
+      'Portafolio de Katheryn Guasca, Ingeniera de Sistemas (Pontificia Universidad Javeriana) enfocada en Full-Stack & Cloud y Datos & BI. Actualmente Infrastructure Managed New Associate en Accenture. Ganadora del Accenture Reinvention Hackathon y Global Nominee del NASA Space Apps Challenge 2026.',
     locale: 'es_CO'
   },
   nav: {
@@ -129,6 +133,8 @@ const ES: Texts = {
     greeting: 'Hola, soy',
     name: 'Katheryn Guasca',
     role: 'Ingeniera de Sistemas · Full-Stack & Cloud / Datos & BI',
+    currentLabel: 'Actualmente',
+    currentRole: 'Infrastructure Managed New Associate en Accenture',
     summary:
       'Diseño y construyo productos web y móviles de punta a punta, de la interfaz a la nube, y convierto datos en decisiones con analítica visual. Ganadora del Accenture Reinvention Hackathon y Global Nominee del NASA Space Apps Challenge 2026.',
     ctaProjects: 'Ver proyectos',
@@ -147,12 +153,13 @@ const ES: Texts = {
     eyebrow: 'Perfil',
     title: 'Sobre mí',
     lead:
-      'Soy Ingeniera de Sistemas de la Pontificia Universidad Javeriana (Bogotá). Trabajo en todo el ciclo de un producto: interfaces en Angular y React, APIs con Java y Spring Boot, apps Android en Kotlin, despliegue en la nube y paneles de analítica que ayudan a tomar decisiones.',
+      'Soy Ingeniera de Sistemas de la Pontificia Universidad Javeriana (Bogotá). Trabajo en todo el ciclo de un producto: interfaces en Angular y React, APIs con Java y Spring Boot, apps Android en Kotlin, despliegue en la nube y paneles de analítica que ayudan a tomar decisiones. Actualmente trabajo en Accenture como Infrastructure Managed New Associate.',
     tabsLabel: 'Secciones de mi perfil',
     tabs: { profile: 'Perfil', journey: 'Trayectoria', interests: 'Intereses' },
     profile: [
       { label: 'Nombre', value: 'Katheryn Sofia Guasca' },
       { label: 'Profesión', value: 'Ingeniera de Sistemas · Pontificia Universidad Javeriana' },
+      { label: 'Cargo actual', value: 'Infrastructure Managed New Associate · Accenture' },
       { label: 'Enfoque', value: 'Full-Stack & Cloud / Datos & BI' },
       { label: 'Ubicación', value: 'Bogotá, Colombia' },
       { label: 'Idiomas', value: 'Español (nativo) · Inglés (B2) · Francés (B2)' },
@@ -164,6 +171,11 @@ const ES: Texts = {
     ],
     experienceTitle: 'Experiencia y reconocimientos',
     experience: [
+      {
+        year: 'Actualidad',
+        title: 'Infrastructure Managed New Associate',
+        place: 'Accenture'
+      },
       {
         year: '2026',
         title: 'Global Nominee · NASA Space Apps Challenge',
@@ -198,12 +210,12 @@ const ES: Texts = {
       { year: '2008 – 2022', title: 'Bachillerato académico', place: 'Colegio Bilingüe Ciudad Montes' }
     ],
     interests: [
-      { icon: '🎬', label: 'Ver series' },
-      { icon: '🚴‍♀️', label: 'Montar bicicleta' },
-      { icon: '🎧', label: 'Escuchar música' },
-      { icon: '🎮', label: 'Videojuegos' },
-      { icon: '🚶‍♀️', label: 'Caminar' },
-      { icon: '🏓', label: 'Tenis de mesa' }
+      { icon: 'device-tv', label: 'Ver series' },
+      { icon: 'bike', label: 'Montar bicicleta' },
+      { icon: 'headphones', label: 'Escuchar música' },
+      { icon: 'device-gamepad-2', label: 'Videojuegos' },
+      { icon: 'walk', label: 'Caminar' },
+      { icon: 'ping-pong', label: 'Tenis de mesa' }
     ]
   },
   skills: {
@@ -212,32 +224,32 @@ const ES: Texts = {
     lead: 'Las tecnologías con las que construyo de punta a punta: interfaces, APIs, apps móviles, nube y analítica de datos.',
     groups: [
       {
-        icon: 'fa-solid fa-display',
+        icon: 'device-desktop',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
       {
-        icon: 'fa-solid fa-server',
+        icon: 'server',
         title: 'Backend',
         items: ['Java 17', 'Spring Boot', 'Spring Cloud Gateway', 'APIs REST', 'JWT', 'SSE']
       },
       {
-        icon: 'fa-solid fa-mobile-screen-button',
+        icon: 'device-mobile',
         title: 'Móvil',
         items: ['Kotlin', 'Android', 'Firebase', 'Google Maps API', 'Sensores del dispositivo']
       },
       {
-        icon: 'fa-solid fa-cloud',
+        icon: 'cloud',
         title: 'Cloud & DevOps',
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'fa-solid fa-chart-pie',
+        icon: 'chart-pie',
         title: 'Datos & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'Segmentación K-means', 'Reportes PDF', 'R']
       },
       {
-        icon: 'fa-solid fa-cube',
+        icon: 'cube',
         title: '3D, XR & IA',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
@@ -245,22 +257,22 @@ const ES: Texts = {
     competenciesTitle: 'Competencias',
     competencies: [
       {
-        icon: 'fa-solid fa-people-group',
+        icon: 'users-group',
         title: 'Trabajo en equipo bajo presión',
         description: 'Experiencia en hackathons internacionales, entregando productos completos con equipos multidisciplinarios.'
       },
       {
-        icon: 'fa-solid fa-book-open-reader',
+        icon: 'book',
         title: 'Aprendizaje autónomo',
         description: 'Adopto rápido tecnologías nuevas (WebXR, CesiumJS, LLMs) y las aplico en proyectos reales.'
       },
       {
-        icon: 'fa-solid fa-language',
+        icon: 'language',
         title: 'Comunicación multilingüe',
         description: 'Español nativo, inglés y francés B2 para colaborar en equipos internacionales.'
       },
       {
-        icon: 'fa-solid fa-file-lines',
+        icon: 'file-text',
         title: 'Documentación y colaboración',
         description: 'Microsoft 365 y herramientas de colaboración para documentar y presentar resultados con claridad.'
       }
@@ -275,54 +287,54 @@ const ES: Texts = {
     items: [
       {
         id: 'knet',
-        icon: 'fa-solid fa-diagram-project',
+        icon: 'topology-star-3',
         title: 'KNET',
         subtitle: 'Knowledge Network & Event Technology',
         badge: 'Ganador · Accenture Reinvention Hackathon',
-        badgeIcon: 'fa-solid fa-trophy',
+        badgeIcon: 'trophy',
         description:
           'Plataforma inteligente para Summits y eventos tecnológicos que convierte charlas y networking en un ciclo continuo (Evento → Insight → Conexión → Acción). Incluye landing 3D en WebGL guiada por scroll, recinto virtual 3D con WebXR (VR/AR), check-in por QR dinámico y NFC, gamificación con XP, grafo de conexiones, AI Concierge con Claude (LLM + RAG) y un dossier post-Summit descargable en PDF con plan de 30 días.',
         stack: ['React 19', 'Vite', 'Tailwind CSS', 'WebGL / WebXR', 'JWT', 'SSE', 'Claude AI', 'Playwright'],
         links: [
-          { label: 'Demo', url: 'https://knet-frontend.vercel.app', icon: 'fa-solid fa-arrow-up-right-from-square', primary: true },
-          { label: 'Frontend', url: 'https://github.com/KNET-Team-Acc/knet-frontend', icon: 'fa-brands fa-github' },
-          { label: 'Backend', url: 'https://github.com/KNET-Team-Acc/knet-backend', icon: 'fa-brands fa-github' }
+          { label: 'Demo', url: 'https://knet-frontend.vercel.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/KNET-Team-Acc/knet-frontend', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/KNET-Team-Acc/knet-backend', icon: 'brand-github' }
         ]
       },
       {
         id: 'nisar',
-        icon: 'fa-solid fa-satellite',
+        icon: 'satellite',
         title: 'NISAR Hazard Watch',
         badge: 'Global Nominee · NASA Space Apps Challenge 2026',
-        badgeIcon: 'fa-solid fa-award',
+        badgeIcon: 'award',
         description:
           'Explorador web de evidencia radar (banda L de NASA-ISRO NISAR) que detecta cambios en la superficie terrestre a través de nubes y de noche, y los contrasta con imágenes ópticas satelitales. Permite analizar casos medidos (inundaciones, sismos InSAR, incendios forestales, deforestación y deslizamientos), ejecutar consultas en vivo sobre un globo 3D con más de 16.600 marcos orbitales, recorrer historias guiadas y consultar resultados con el asistente Nova (Claude).',
         stack: ['TypeScript', 'React', 'CesiumJS', 'Three.js', 'Recharts', 'Zod', 'Railway', 'Modal', 'NASA NISAR / FIRMS APIs'],
         links: [
-          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'fa-solid fa-arrow-up-right-from-square', primary: true }
+          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true }
         ]
       },
       {
         id: 'vita',
-        icon: 'fa-solid fa-hand-holding-heart',
+        icon: 'heart-handshake',
         title: 'VITA+',
         subtitle: 'Plataforma web de gestión y analítica para personas mayores',
         badge: 'Trabajo de grado · Pontificia Universidad Javeriana (PROSOFI)',
-        badgeIcon: 'fa-solid fa-graduation-cap',
+        badgeIcon: 'school',
         description:
           'Plataforma web que fortalece la gestión de información y el seguimiento integral en organizaciones que asisten a personas mayores en la UPL Entrenubes (Usme, Bogotá). Integra paneles por rol, alertas, autenticación OTP por SMS, validación de correos, analítica visual, segmentación de perfiles con K-means y generación automática de reportes en PDF.',
         stack: ['Angular 22', 'TypeScript', 'Apache ECharts', 'Java 17', 'Spring Boot 4', 'Spring Cloud Gateway', 'JWT', 'PostgreSQL (Supabase)', 'TextBee', 'Hunter API'],
         links: [
-          { label: 'Código', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'fa-brands fa-github', primary: true }
+          { label: 'Código', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github', primary: true }
         ]
       },
       {
         id: 'looksoon',
-        icon: 'fa-solid fa-music',
+        icon: 'music',
         title: 'Looksoon',
         subtitle: 'Red social y gestión de eventos musicales',
         badge: 'Desarrollo móvil · Android & Cloud',
-        badgeIcon: 'fa-solid fa-mobile-screen-button',
+        badgeIcon: 'device-mobile',
         description:
           'Aplicación nativa para Android que conecta artistas, fans, locales y curadores. Incluye autenticación con roles diferenciados, feed interactivo de obras, gestión de convocatorias y reservas de eventos, mensajería en tiempo real, notificaciones push, rutas dinámicas y geolocalización en mapas, integración con sensores del dispositivo (acelerómetro, magnetómetro/giroscopio, GPS, luz) y consumo de APIs REST (Audius y validación QR).',
         stack: ['Kotlin', 'Android Studio', 'Firebase (Auth, Firestore, Cloud Messaging)', 'Google Maps & Directions API', 'REST / Kotlinx Serialization'],
@@ -349,15 +361,15 @@ const ES: Texts = {
     failure: 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a katheryng2017@gmail.com.',
     channelsTitle: 'Otros canales',
     cards: [
-      { icon: 'fa-brands fa-github', title: 'GitHub', subtitle: 'Explora mi código', href: LINKS.github, external: true },
-      { icon: 'fa-solid fa-envelope', title: 'Correo', subtitle: LINKS.email, href: 'mailto:' + LINKS.email },
-      { icon: 'fa-brands fa-whatsapp', title: 'WhatsApp', subtitle: 'Escríbeme por WhatsApp', href: LINKS.whatsapp, external: true },
-      { icon: 'fa-solid fa-location-dot', title: 'Ubicación', subtitle: 'Bogotá, Colombia' }
+      { icon: 'brand-github', title: 'GitHub', subtitle: 'Explora mi código', href: LINKS.github, external: true },
+      { icon: 'mail', title: 'Correo', subtitle: LINKS.email, href: 'mailto:' + LINKS.email },
+      { icon: 'brand-whatsapp', title: 'WhatsApp', subtitle: 'Escríbeme por WhatsApp', href: LINKS.whatsapp, external: true },
+      { icon: 'map-pin', title: 'Ubicación', subtitle: 'Bogotá, Colombia' }
     ]
   },
   footer: {
     tagline:
-      'Ingeniera de Sistemas · Full-Stack & Cloud / Datos & BI. Construyo productos digitales de punta a punta y convierto datos en decisiones.',
+      'Ingeniera de Sistemas · Full-Stack & Cloud / Datos & BI · Infrastructure Managed New Associate en Accenture. Construyo productos digitales de punta a punta y convierto datos en decisiones.',
     navigation: 'Navegación',
     connect: 'Conecta conmigo',
     rights: 'Todos los derechos reservados.',
@@ -369,7 +381,7 @@ const EN: Texts = {
   meta: {
     title: 'Katheryn Guasca · Systems Engineer · Full-Stack & Cloud / Data & BI',
     description:
-      'Portfolio of Katheryn Guasca, Systems Engineer (Pontificia Universidad Javeriana) focused on Full-Stack & Cloud and Data & BI. Winner of the Accenture Reinvention Hackathon and Global Nominee at NASA Space Apps Challenge 2026.',
+      'Portfolio of Katheryn Guasca, Systems Engineer (Pontificia Universidad Javeriana) focused on Full-Stack & Cloud and Data & BI. Currently Infrastructure Managed New Associate at Accenture. Winner of the Accenture Reinvention Hackathon and Global Nominee at NASA Space Apps Challenge 2026.',
     locale: 'en_US'
   },
   nav: {
@@ -384,6 +396,8 @@ const EN: Texts = {
     greeting: "Hi, I'm",
     name: 'Katheryn Guasca',
     role: 'Systems Engineer · Full-Stack & Cloud / Data & BI',
+    currentLabel: 'Currently',
+    currentRole: 'Infrastructure Managed New Associate at Accenture',
     summary:
       'I design and build web and mobile products end to end, from the interface to the cloud, and turn data into decisions through visual analytics. Winner of the Accenture Reinvention Hackathon and Global Nominee at NASA Space Apps Challenge 2026.',
     ctaProjects: 'View projects',
@@ -402,12 +416,13 @@ const EN: Texts = {
     eyebrow: 'Profile',
     title: 'About me',
     lead:
-      "I'm a Systems Engineer from Pontificia Universidad Javeriana (Bogotá). I work across the whole product lifecycle: Angular and React interfaces, Java and Spring Boot APIs, Android apps in Kotlin, cloud deployment and analytics dashboards that support decision-making.",
+      "I'm a Systems Engineer from Pontificia Universidad Javeriana (Bogotá). I work across the whole product lifecycle: Angular and React interfaces, Java and Spring Boot APIs, Android apps in Kotlin, cloud deployment and analytics dashboards that support decision-making. I currently work at Accenture as an Infrastructure Managed New Associate.",
     tabsLabel: 'Profile sections',
     tabs: { profile: 'Profile', journey: 'Journey', interests: 'Interests' },
     profile: [
       { label: 'Name', value: 'Katheryn Sofia Guasca' },
       { label: 'Profession', value: 'Systems Engineer · Pontificia Universidad Javeriana' },
+      { label: 'Current role', value: 'Infrastructure Managed New Associate at Accenture' },
       { label: 'Focus', value: 'Full-Stack & Cloud / Data & BI' },
       { label: 'Location', value: 'Bogotá, Colombia' },
       { label: 'Languages', value: 'Spanish (native) · English (B2) · French (B2)' },
@@ -419,6 +434,11 @@ const EN: Texts = {
     ],
     experienceTitle: 'Experience & recognition',
     experience: [
+      {
+        year: 'Present',
+        title: 'Infrastructure Managed New Associate',
+        place: 'Accenture'
+      },
       {
         year: '2026',
         title: 'Global Nominee · NASA Space Apps Challenge',
@@ -453,12 +473,12 @@ const EN: Texts = {
       { year: '2008 – 2022', title: 'High School', place: 'Colegio Bilingüe Ciudad Montes' }
     ],
     interests: [
-      { icon: '🎬', label: 'Watching series' },
-      { icon: '🚴‍♀️', label: 'Cycling' },
-      { icon: '🎧', label: 'Music' },
-      { icon: '🎮', label: 'Video games' },
-      { icon: '🚶‍♀️', label: 'Walking' },
-      { icon: '🏓', label: 'Table tennis' }
+      { icon: 'device-tv', label: 'Watching series' },
+      { icon: 'bike', label: 'Cycling' },
+      { icon: 'headphones', label: 'Music' },
+      { icon: 'device-gamepad-2', label: 'Video games' },
+      { icon: 'walk', label: 'Walking' },
+      { icon: 'ping-pong', label: 'Table tennis' }
     ]
   },
   skills: {
@@ -467,32 +487,32 @@ const EN: Texts = {
     lead: 'The technologies I use to build end to end: interfaces, APIs, mobile apps, cloud and data analytics.',
     groups: [
       {
-        icon: 'fa-solid fa-display',
+        icon: 'device-desktop',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
       {
-        icon: 'fa-solid fa-server',
+        icon: 'server',
         title: 'Backend',
         items: ['Java 17', 'Spring Boot', 'Spring Cloud Gateway', 'REST APIs', 'JWT', 'SSE']
       },
       {
-        icon: 'fa-solid fa-mobile-screen-button',
+        icon: 'device-mobile',
         title: 'Mobile',
         items: ['Kotlin', 'Android', 'Firebase', 'Google Maps API', 'Device sensors']
       },
       {
-        icon: 'fa-solid fa-cloud',
+        icon: 'cloud',
         title: 'Cloud & DevOps',
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'fa-solid fa-chart-pie',
+        icon: 'chart-pie',
         title: 'Data & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'K-means segmentation', 'PDF reporting', 'R']
       },
       {
-        icon: 'fa-solid fa-cube',
+        icon: 'cube',
         title: '3D, XR & AI',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
@@ -500,22 +520,22 @@ const EN: Texts = {
     competenciesTitle: 'Strengths',
     competencies: [
       {
-        icon: 'fa-solid fa-people-group',
+        icon: 'users-group',
         title: 'Teamwork under pressure',
         description: 'International hackathon experience, shipping complete products with multidisciplinary teams.'
       },
       {
-        icon: 'fa-solid fa-book-open-reader',
+        icon: 'book',
         title: 'Self-directed learning',
         description: 'I pick up new technologies quickly (WebXR, CesiumJS, LLMs) and apply them in real projects.'
       },
       {
-        icon: 'fa-solid fa-language',
+        icon: 'language',
         title: 'Multilingual communication',
         description: 'Native Spanish, B2 English and French for working with international teams.'
       },
       {
-        icon: 'fa-solid fa-file-lines',
+        icon: 'file-text',
         title: 'Documentation & collaboration',
         description: 'Microsoft 365 and collaboration tools to document and present results clearly.'
       }
@@ -530,54 +550,54 @@ const EN: Texts = {
     items: [
       {
         id: 'knet',
-        icon: 'fa-solid fa-diagram-project',
+        icon: 'topology-star-3',
         title: 'KNET',
         subtitle: 'Knowledge Network & Event Technology',
         badge: 'Winner · Accenture Reinvention Hackathon',
-        badgeIcon: 'fa-solid fa-trophy',
+        badgeIcon: 'trophy',
         description:
           'Smart platform for Summits and tech events that turns talks and networking into a continuous loop (Event → Insight → Connection → Action). It includes a scroll-driven 3D WebGL landing page, a 3D virtual venue with WebXR (VR/AR), dynamic QR and NFC check-in, XP gamification, a connections graph, an AI Concierge powered by Claude (LLM + RAG) and a downloadable post-Summit PDF dossier with a 30-day plan.',
         stack: ['React 19', 'Vite', 'Tailwind CSS', 'WebGL / WebXR', 'JWT', 'SSE', 'Claude AI', 'Playwright'],
         links: [
-          { label: 'Demo', url: 'https://knet-frontend.vercel.app', icon: 'fa-solid fa-arrow-up-right-from-square', primary: true },
-          { label: 'Frontend', url: 'https://github.com/KNET-Team-Acc/knet-frontend', icon: 'fa-brands fa-github' },
-          { label: 'Backend', url: 'https://github.com/KNET-Team-Acc/knet-backend', icon: 'fa-brands fa-github' }
+          { label: 'Demo', url: 'https://knet-frontend.vercel.app', icon: 'external-link', primary: true },
+          { label: 'Frontend', url: 'https://github.com/KNET-Team-Acc/knet-frontend', icon: 'brand-github' },
+          { label: 'Backend', url: 'https://github.com/KNET-Team-Acc/knet-backend', icon: 'brand-github' }
         ]
       },
       {
         id: 'nisar',
-        icon: 'fa-solid fa-satellite',
+        icon: 'satellite',
         title: 'NISAR Hazard Watch',
         badge: 'Global Nominee · NASA Space Apps Challenge 2026',
-        badgeIcon: 'fa-solid fa-award',
+        badgeIcon: 'award',
         description:
           'Web explorer for radar evidence (NASA-ISRO NISAR L-band) that detects changes on the Earth’s surface through clouds and at night, and compares them with optical satellite imagery. Users can analyze measured cases (floods, InSAR earthquakes, wildfires, deforestation and landslides), run live queries on a 3D globe with more than 16,600 orbital frames, follow guided stories and explore results with the Nova assistant (Claude).',
         stack: ['TypeScript', 'React', 'CesiumJS', 'Three.js', 'Recharts', 'Zod', 'Railway', 'Modal', 'NASA NISAR / FIRMS APIs'],
         links: [
-          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'fa-solid fa-arrow-up-right-from-square', primary: true }
+          { label: 'Demo', url: 'https://nova-frontier-frontend.vercel.app', icon: 'external-link', primary: true }
         ]
       },
       {
         id: 'vita',
-        icon: 'fa-solid fa-hand-holding-heart',
+        icon: 'heart-handshake',
         title: 'VITA+',
         subtitle: 'Management and analytics web platform for older adults',
         badge: 'Capstone project · Pontificia Universidad Javeriana (PROSOFI)',
-        badgeIcon: 'fa-solid fa-graduation-cap',
+        badgeIcon: 'school',
         description:
           'Web platform that strengthens information management and comprehensive follow-up in organizations that support older adults in the UPL Entrenubes area (Usme, Bogotá). It combines role-based dashboards, alerts, SMS OTP authentication, email validation, visual analytics, K-means profile segmentation and automatic PDF reporting.',
         stack: ['Angular 22', 'TypeScript', 'Apache ECharts', 'Java 17', 'Spring Boot 4', 'Spring Cloud Gateway', 'JWT', 'PostgreSQL (Supabase)', 'TextBee', 'Hunter API'],
         links: [
-          { label: 'Code', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'fa-brands fa-github', primary: true }
+          { label: 'Code', url: 'https://github.com/JuanDGarridoR/Proyecto-de-grado', icon: 'brand-github', primary: true }
         ]
       },
       {
         id: 'looksoon',
-        icon: 'fa-solid fa-music',
+        icon: 'music',
         title: 'Looksoon',
         subtitle: 'Social network and music event management',
         badge: 'Mobile development · Android & Cloud',
-        badgeIcon: 'fa-solid fa-mobile-screen-button',
+        badgeIcon: 'device-mobile',
         description:
           'Native Android app that connects artists, fans, venues and curators. It features role-based authentication, an interactive feed of works, open calls and event bookings, real-time messaging, push notifications, dynamic routes and map geolocation, device sensor integration (accelerometer, magnetometer/gyroscope, GPS, light) and REST API consumption (Audius and QR validation).',
         stack: ['Kotlin', 'Android Studio', 'Firebase (Auth, Firestore, Cloud Messaging)', 'Google Maps & Directions API', 'REST / Kotlinx Serialization'],
@@ -604,15 +624,15 @@ const EN: Texts = {
     failure: 'The message could not be sent. Please try again or email me at katheryng2017@gmail.com.',
     channelsTitle: 'Other channels',
     cards: [
-      { icon: 'fa-brands fa-github', title: 'GitHub', subtitle: 'Explore my code', href: LINKS.github, external: true },
-      { icon: 'fa-solid fa-envelope', title: 'Email', subtitle: LINKS.email, href: 'mailto:' + LINKS.email },
-      { icon: 'fa-brands fa-whatsapp', title: 'WhatsApp', subtitle: 'Message me on WhatsApp', href: LINKS.whatsapp, external: true },
-      { icon: 'fa-solid fa-location-dot', title: 'Location', subtitle: 'Bogotá, Colombia' }
+      { icon: 'brand-github', title: 'GitHub', subtitle: 'Explore my code', href: LINKS.github, external: true },
+      { icon: 'mail', title: 'Email', subtitle: LINKS.email, href: 'mailto:' + LINKS.email },
+      { icon: 'brand-whatsapp', title: 'WhatsApp', subtitle: 'Message me on WhatsApp', href: LINKS.whatsapp, external: true },
+      { icon: 'map-pin', title: 'Location', subtitle: 'Bogotá, Colombia' }
     ]
   },
   footer: {
     tagline:
-      'Systems Engineer · Full-Stack & Cloud / Data & BI. I build digital products end to end and turn data into decisions.',
+      'Systems Engineer · Full-Stack & Cloud / Data & BI · Infrastructure Managed New Associate at Accenture. I build digital products end to end and turn data into decisions.',
     navigation: 'Navigation',
     connect: 'Connect',
     rights: 'All rights reserved.',

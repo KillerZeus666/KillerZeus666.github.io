@@ -25,7 +25,7 @@
           [attr.aria-describedby]="showError(name) ? 'contact-name-error' : null"
         />
         <p *ngIf="showError(name)" id="contact-name-error" class="error">
-          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ t.contact.errors.name }}
+          <app-icon name="alert-circle" [size]="16"></app-icon> {{ t.contact.errors.name }}
         </p>
       </div>
 
@@ -47,7 +47,7 @@
           [attr.aria-describedby]="showError(email) ? 'contact-email-error' : null"
         />
         <p *ngIf="showError(email)" id="contact-email-error" class="error">
-          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <app-icon name="alert-circle" [size]="16"></app-icon>
           {{ email.errors?.['required'] ? t.contact.errors.emailRequired : t.contact.errors.emailInvalid }}
         </p>
       </div>
@@ -68,21 +68,21 @@
           [attr.aria-describedby]="showError(message) ? 'contact-message-error' : null"
         ></textarea>
         <p *ngIf="showError(message)" id="contact-message-error" class="error">
-          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ t.contact.errors.message }}
+          <app-icon name="alert-circle" [size]="16"></app-icon> {{ t.contact.errors.message }}
         </p>
       </div>
 
       <button type="submit" class="btn btn-primary submit" [disabled]="sending">
-        <i class="fa-solid" [class.fa-paper-plane]="!sending" [class.fa-spinner]="sending" [class.fa-spin]="sending" aria-hidden="true"></i>
+        <app-icon [name]="sending ? 'loader-2' : 'send'" [size]="18" [class.spin]="sending"></app-icon>
         {{ sending ? t.contact.sending : t.contact.submit }}
       </button>
 
       <div class="status" role="status" aria-live="polite">
         <p *ngIf="status === 'success'" class="status-msg success">
-          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ t.contact.success }}
+          <app-icon name="circle-check"></app-icon> {{ t.contact.success }}
         </p>
         <p *ngIf="status === 'error'" class="status-msg failure">
-          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ t.contact.failure }}
+          <app-icon name="alert-triangle"></app-icon> {{ t.contact.failure }}
         </p>
       </div>
     </form>
@@ -98,16 +98,16 @@
             [attr.target]="c.external ? '_blank' : null"
             [attr.rel]="c.external ? 'noopener noreferrer' : null"
           >
-            <span class="channel-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+            <span class="icon-tile lg"><app-icon [name]="c.icon" [size]="22"></app-icon></span>
             <span class="channel-text">
               <strong>{{ c.title }}</strong>
               <span>{{ c.subtitle }}</span>
             </span>
-            <i class="fa-solid fa-arrow-right channel-arrow" aria-hidden="true"></i>
+            <app-icon name="arrow-right" [size]="18" class="channel-arrow"></app-icon>
           </a>
           <ng-template #staticCard>
             <div class="channel">
-              <span class="channel-icon" aria-hidden="true"><i [class]="c.icon"></i></span>
+              <span class="icon-tile lg"><app-icon [name]="c.icon" [size]="22"></app-icon></span>
               <span class="channel-text">
                 <strong>{{ c.title }}</strong>
                 <span>{{ c.subtitle }}</span>

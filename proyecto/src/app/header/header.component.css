@@ -142,7 +142,6 @@
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);
-  font-size: 1.15rem;
   cursor: pointer;
 }
 
@@ -188,12 +187,19 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .brand-role {
     display: none;
   }
 
   .brand-name {
     font-size: 0.98rem;
+  }
+}
+
+/* En pantallas muy angostas solo la foto: el nombre ya aparece grande en el Hero */
+@media (max-width: 400px) {
+  .brand-text {
+    display: none;
   }
 }

@@ -21,13 +21,13 @@
       <h2 class="footer-title">{{ t.footer.connect }}</h2>
       <div class="footer-socials">
         <a class="icon-link" [href]="links.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <app-icon name="brand-github"></app-icon>
         </a>
         <a class="icon-link" [href]="'mailto:' + links.email" [attr.aria-label]="'Email: ' + links.email">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <app-icon name="mail"></app-icon>
         </a>
         <a class="icon-link" [href]="links.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <app-icon name="brand-whatsapp"></app-icon>
         </a>
       </div>
     </div>
@@ -36,7 +36,7 @@
   <div class="container footer-bottom">
     <p>&copy; {{ year }} Katheryn Guasca. {{ t.footer.rights }}</p>
     <a href="#home" class="to-top">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> {{ t.footer.backToTop }}
+      <app-icon name="arrow-up" [size]="16"></app-icon> {{ t.footer.backToTop }}
     </a>
   </div>
 </footer>

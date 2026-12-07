@@ -12,27 +12,35 @@
       <span class="role-typed" aria-hidden="true">{{ typed }}<span class="caret"></span></span>
     </p>
 
+    <p class="current enter enter-2">
+      <span class="icon-tile"><app-icon name="briefcase" [size]="20"></app-icon></span>
+      <span>
+        <span class="current-label">{{ t.hero.currentLabel }}</span>
+        <span class="current-role">{{ t.hero.currentRole }}</span>
+      </span>
+    </p>
+
     <p class="summary enter enter-3">{{ t.hero.summary }}</p>
 
     <div class="cta enter enter-3">
       <a href="#projects" class="btn btn-primary">
-        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> {{ t.hero.ctaProjects }}
+        <app-icon name="folder" [size]="18"></app-icon> {{ t.hero.ctaProjects }}
       </a>
       <a href="#contact" class="btn btn-outline">
-        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> {{ t.hero.ctaContact }}
+        <app-icon name="send" [size]="18"></app-icon> {{ t.hero.ctaContact }}
       </a>
     </div>
 
     <div class="socials enter enter-4">
       <span class="socials-label">{{ t.hero.socialLabel }}</span>
       <a class="icon-link" [href]="links.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <app-icon name="brand-github"></app-icon>
       </a>
       <a class="icon-link" [href]="'mailto:' + links.email" [attr.aria-label]="'Email: ' + links.email">
-        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <app-icon name="mail"></app-icon>
       </a>
       <a class="icon-link" [href]="links.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <app-icon name="brand-whatsapp"></app-icon>
       </a>
     </div>
   </div>
@@ -47,18 +55,10 @@
         height="320"
         fetchpriority="high"
       />
-      <span class="orbit orbit-1" aria-hidden="true">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="28" height="28" />
-      </span>
-      <span class="orbit orbit-2" aria-hidden="true">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="28" height="28" />
-      </span>
-      <span class="orbit orbit-3" aria-hidden="true">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="" width="28" height="28" />
-      </span>
-      <span class="orbit orbit-4" aria-hidden="true">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="28" height="28" />
-      </span>
+      <span class="orbit orbit-1 icon-tile lg" aria-hidden="true"><app-icon name="brand-angular" [size]="22"></app-icon></span>
+      <span class="orbit orbit-2 icon-tile lg" aria-hidden="true"><app-icon name="brand-react" [size]="22"></app-icon></span>
+      <span class="orbit orbit-3 icon-tile lg" aria-hidden="true"><app-icon name="cloud" [size]="22"></app-icon></span>
+      <span class="orbit orbit-4 icon-tile lg" aria-hidden="true"><app-icon name="chart-bar" [size]="22"></app-icon></span>
     </div>
   </div>
 

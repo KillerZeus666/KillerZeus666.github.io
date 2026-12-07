@@ -9,9 +9,9 @@
     <li *ngFor="let p of t.projects.items; trackBy: trackById">
       <article class="project card" [attr.aria-labelledby]="'project-' + p.id">
         <div class="project-top">
-          <span class="project-icon" aria-hidden="true"><i [class]="p.icon"></i></span>
+          <span class="icon-tile lg"><app-icon [name]="p.icon" [size]="24"></app-icon></span>
           <p class="badge">
-            <i [class]="p.badgeIcon" aria-hidden="true"></i>
+            <app-icon [name]="p.badgeIcon" [size]="16"></app-icon>
             <span>{{ p.badge }}</span>
           </p>
         </div>
@@ -36,7 +36,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <i [class]="l.icon" aria-hidden="true"></i>
+            <app-icon [name]="l.icon" [size]="18"></app-icon>
             {{ l.label }}
             <span class="visually-hidden">· {{ p.title }} {{ t.projects.opensInNewTab }}</span>
           </a>

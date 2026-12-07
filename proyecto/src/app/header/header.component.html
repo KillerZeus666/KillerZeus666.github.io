@@ -52,7 +52,7 @@
         [attr.aria-label]="menuOpen ? t.nav.closeMenu : t.nav.openMenu"
         (click)="toggleMenu()"
       >
-        <i class="fa-solid" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen" aria-hidden="true"></i>
+        <app-icon [name]="menuOpen ? 'x' : 'menu-2'" [size]="22"></app-icon>
       </button>
     </div>
   </div>
