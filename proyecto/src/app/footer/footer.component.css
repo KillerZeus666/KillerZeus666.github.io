@@ -17,8 +17,14 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.footer-brand,
+.footer-col {
+  min-width: 0;
 }
 
 .brand {
@@ -62,7 +68,9 @@
 .footer-col ul {
   list-style: none;
   display: grid;
-  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 2.25rem;
+  row-gap: 0.35rem;
 }
 
 .footer-col a:not(.icon-link) {
@@ -78,6 +86,7 @@
 
 .footer-socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
@@ -111,9 +120,10 @@
   transform: translateY(-3px);
 }
 
-@media (max-width: 760px) {
+/* Tablet: marca arriba a todo el ancho, navegación y redes debajo */
+@media (max-width: 860px) {
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .footer-brand {
@@ -121,13 +131,32 @@
   }
 }
 
-@media (max-width: 420px) {
+/* Móvil: una sola columna centrada */
+@media (max-width: 560px) {
   .footer-grid {
     grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1.75rem;
+  }
+
+  .tagline {
+    margin-inline: auto;
+  }
+
+  .footer-col ul {
+    justify-content: center;
+    column-gap: 1.75rem;
+  }
+
+  .footer-socials {
+    justify-content: center;
   }
 
   .footer-bottom {
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
+    text-align: center;
+    gap: 0.6rem;
   }
 }

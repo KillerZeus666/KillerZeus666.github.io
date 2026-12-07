@@ -1,9 +1,10 @@
 import { IconName } from './icon/icons';
+import { LogoName } from './icon/logos';
 
 export type Lang = 'es' | 'en';
-export type SectionId = 'home' | 'about' | 'skills' | 'projects' | 'contact';
+export type SectionId = 'home' | 'about' | 'skills' | 'projects' | 'certifications' | 'contact';
 
-export const SECTION_IDS: SectionId[] = ['home', 'about', 'skills', 'projects', 'contact'];
+export const SECTION_IDS: SectionId[] = ['home', 'about', 'skills', 'projects', 'certifications', 'contact'];
 
 export const LINKS = {
   github: 'https://github.com/KillerZeus666',
@@ -39,6 +40,18 @@ export interface Project {
   links: ProjectLink[];
 }
 
+/** Insignia o certificación. La fecha es 'AAAA-MM' (se formatea según el idioma). */
+export interface Certification {
+  name: string;
+  issuer: string;
+  /** Logo oficial (icon/logos.ts); si no hay uno en una librería estándar se muestran iniciales */
+  logo?: LogoName;
+  initials: string;
+  date?: string;
+  credentialId?: string;
+  skills?: string[];
+}
+
 export interface Texts {
   meta: { title: string; description: string; locale: string };
   nav: {
@@ -58,10 +71,9 @@ export interface Texts {
     summary: string;
     ctaProjects: string;
     ctaContact: string;
-    socialLabel: string;
     imageAlt: string;
     statsTitle: string;
-    stats: { value: string; label: string }[];
+    stats: { value: string; label: string; meta?: string }[];
   };
   about: {
     eyebrow: string;
@@ -90,6 +102,8 @@ export interface Texts {
     lead: string;
     stackLabel: string;
     opensInNewTab: string;
+    readMore: string;
+    readLess: string;
     items: Project[];
   };
   contact: {
@@ -106,6 +120,19 @@ export interface Texts {
     failure: string;
     channelsTitle: string;
     cards: { icon: IconName; title: string; subtitle: string; href?: string; external?: boolean }[];
+  };
+  certifications: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    showAll: string;
+    showLess: string;
+    credentialId: string;
+    skills: string;
+    issuedBy: string;
+    issued: string;
+    noDate: string;
+    months: string[];
   };
   footer: {
     tagline: string;
@@ -124,7 +151,7 @@ const ES: Texts = {
     locale: 'es_CO'
   },
   nav: {
-    links: { home: 'Inicio', about: 'Sobre mí', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
+    links: { home: 'Inicio', about: 'Sobre mí', skills: 'Habilidades', projects: 'Proyectos', certifications: 'Certificaciones', contact: 'Contacto' },
     skip: 'Saltar al contenido',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
@@ -141,13 +168,12 @@ const ES: Texts = {
       'Diseño y construyo productos web y móviles de punta a punta, de la interfaz a la nube, y convierto datos en decisiones con analítica visual. Ganadora del Accenture Reinvention Hackathon y Global Nominee del NASA Space Apps Challenge 2026.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Contáctame',
-    socialLabel: 'Encuéntrame en',
     imageAlt: 'Fotografía de Katheryn Guasca',
     statsTitle: 'En resumen',
     stats: [
       { value: '4', label: 'proyectos destacados' },
-      { value: '1.º', label: 'Accenture Reinvention Hackathon' },
-      { value: 'NASA', label: 'Global Nominee · Space Apps 2026' },
+      { value: '1.º', label: 'Accenture Reinvention Hackathon', meta: 'Nov 2026' },
+      { value: 'NASA', label: 'Global Nominee · Space Apps 2026', meta: 'Oct – Nov 2026' },
       { value: '3', label: 'idiomas: ES · EN · FR' }
     ]
   },
@@ -164,7 +190,7 @@ const ES: Texts = {
       { label: 'Cargo actual', value: 'Infrastructure Managed New Associate · Accenture' },
       { label: 'Enfoque', value: 'Full-Stack & Cloud / Datos & BI' },
       { label: 'Ubicación', value: 'Bogotá, Colombia' },
-      { label: 'Idiomas', value: 'Español (nativo) · Inglés (B2) · Francés (B2)' },
+      { label: 'Idiomas', value: 'Español (nativo) · Inglés (C2, EF SET) · Francés (B2)' },
       {
         label: 'Objetivo',
         value:
@@ -174,22 +200,22 @@ const ES: Texts = {
     experienceTitle: 'Experiencia y reconocimientos',
     experience: [
       {
-        year: 'Actualidad',
+        year: 'Jul 2026 – Actualidad',
         title: 'Infrastructure Managed New Associate',
         place: 'Accenture'
       },
       {
-        year: '2026',
+        year: 'Nov 2026',
+        title: 'Ganadora (1.er lugar) · Accenture Reinvention Hackathon',
+        items: ['KNET: plataforma inteligente para Summits con WebXR, gamificación y AI Concierge.']
+      },
+      {
+        year: 'Oct – Nov 2026',
         title: 'Global Nominee · NASA Space Apps Challenge',
         items: ['NISAR Hazard Watch: explorador web de evidencia radar NASA-ISRO sobre un globo 3D.']
       },
       {
-        year: 'Hackathon',
-        title: 'Ganadora · Accenture Reinvention Hackathon',
-        items: ['KNET: plataforma inteligente para Summits con WebXR, gamificación y AI Concierge.']
-      },
-      {
-        year: '2024 – Actualidad',
+        year: '2024 – 2025',
         title: 'Miembro · VCloud Javeriana',
         items: ['Computación en la nube.', 'Entornos virtualizados.']
       },
@@ -202,8 +228,8 @@ const ES: Texts = {
     educationTitle: 'Formación académica',
     education: [
       {
-        year: 'Graduada',
-        title: 'Ingeniería de Sistemas',
+        year: '2023 – 2027',
+        title: 'Pregrado en Ingeniería de Sistemas',
         place: 'Pontificia Universidad Javeriana · Trabajo de grado: VITA+ (PROSOFI)'
       },
       { year: '2021 – 2023', title: 'Técnico en Redes', place: 'Centro Andino de Estudios Técnicos' },
@@ -226,7 +252,7 @@ const ES: Texts = {
     lead: 'Las tecnologías con las que construyo de punta a punta: interfaces, APIs, apps móviles, nube y analítica de datos.',
     groups: [
       {
-        icon: 'device-desktop',
+        icon: 'layout',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
@@ -246,12 +272,12 @@ const ES: Texts = {
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'chart-pie',
+        icon: 'chart-bar',
         title: 'Datos & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'Segmentación K-means', 'Reportes PDF', 'R']
       },
       {
-        icon: 'cube',
+        icon: 'box',
         title: '3D, XR & IA',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
@@ -259,7 +285,7 @@ const ES: Texts = {
     competenciesTitle: 'Competencias',
     competencies: [
       {
-        icon: 'users-group',
+        icon: 'users',
         title: 'Trabajo en equipo bajo presión',
         description: 'Experiencia en hackathons internacionales, entregando productos completos con equipos multidisciplinarios.'
       },
@@ -269,9 +295,9 @@ const ES: Texts = {
         description: 'Adopto rápido tecnologías nuevas (WebXR, CesiumJS, LLMs) y las aplico en proyectos reales.'
       },
       {
-        icon: 'language',
+        icon: 'world',
         title: 'Comunicación multilingüe',
-        description: 'Español nativo, inglés y francés B2 para colaborar en equipos internacionales.'
+        description: 'Español nativo, inglés C2 (EF SET) y francés B2 para colaborar en equipos internacionales.'
       },
       {
         icon: 'file-text',
@@ -286,6 +312,8 @@ const ES: Texts = {
     lead: 'Productos reales construidos en hackathons, en mi trabajo de grado y en desarrollo móvil.',
     stackLabel: 'Tecnologías',
     opensInNewTab: '(se abre en una pestaña nueva)',
+    readMore: 'Leer más',
+    readLess: 'Leer menos',
     items: [
       {
         id: 'knet',
@@ -340,7 +368,7 @@ const ES: Texts = {
       },
       {
         id: 'looksoon',
-        image: 'assets/looksoon-transparent.png',
+        image: 'assets/looksoon-icon.png',
         icon: 'music',
         title: 'Looksoon',
         subtitle: 'Red social y gestión de eventos musicales',
@@ -380,6 +408,19 @@ const ES: Texts = {
       { icon: 'map-pin', title: 'Ubicación', subtitle: 'Bogotá, Colombia' }
     ]
   },
+  certifications: {
+    eyebrow: 'Credenciales',
+    title: 'Insignias y certificaciones',
+    lead: 'Formación continua en cloud, infraestructura, inteligencia artificial, SAP y datos, validada por las entidades emisoras.',
+    showAll: 'Ver todas las certificaciones',
+    showLess: 'Ver menos',
+    credentialId: 'ID de credencial',
+    skills: 'Aptitudes',
+    issuedBy: 'Emitida por',
+    issued: 'Fecha de emisión',
+    noDate: 'Sin fecha',
+    months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+  },
   footer: {
     tagline:
       'Ingeniera de Sistemas · Full-Stack & Cloud / Datos & BI · Infrastructure Managed New Associate en Accenture. Construyo productos digitales de punta a punta y convierto datos en decisiones.',
@@ -398,7 +439,7 @@ const EN: Texts = {
     locale: 'en_US'
   },
   nav: {
-    links: { home: 'Home', about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact' },
+    links: { home: 'Home', about: 'About', skills: 'Skills', projects: 'Projects', certifications: 'Certifications', contact: 'Contact' },
     skip: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -415,13 +456,12 @@ const EN: Texts = {
       'I design and build web and mobile products end to end, from the interface to the cloud, and turn data into decisions through visual analytics. Winner of the Accenture Reinvention Hackathon and Global Nominee at NASA Space Apps Challenge 2026.',
     ctaProjects: 'View projects',
     ctaContact: 'Contact me',
-    socialLabel: 'Find me on',
     imageAlt: 'Photo of Katheryn Guasca',
     statsTitle: 'At a glance',
     stats: [
       { value: '4', label: 'featured projects' },
-      { value: '1st', label: 'Accenture Reinvention Hackathon' },
-      { value: 'NASA', label: 'Global Nominee · Space Apps 2026' },
+      { value: '1st', label: 'Accenture Reinvention Hackathon', meta: 'Nov 2026' },
+      { value: 'NASA', label: 'Global Nominee · Space Apps 2026', meta: 'Oct – Nov 2026' },
       { value: '3', label: 'languages: ES · EN · FR' }
     ]
   },
@@ -438,7 +478,7 @@ const EN: Texts = {
       { label: 'Current role', value: 'Infrastructure Managed New Associate at Accenture' },
       { label: 'Focus', value: 'Full-Stack & Cloud / Data & BI' },
       { label: 'Location', value: 'Bogotá, Colombia' },
-      { label: 'Languages', value: 'Spanish (native) · English (B2) · French (B2)' },
+      { label: 'Languages', value: 'Spanish (native) · English (C2, EF SET) · French (B2)' },
       {
         label: 'Goal',
         value:
@@ -448,22 +488,22 @@ const EN: Texts = {
     experienceTitle: 'Experience & recognition',
     experience: [
       {
-        year: 'Present',
+        year: 'Jul 2026 – Present',
         title: 'Infrastructure Managed New Associate',
         place: 'Accenture'
       },
       {
-        year: '2026',
+        year: 'Nov 2026',
+        title: 'Winner (1st place) · Accenture Reinvention Hackathon',
+        items: ['KNET: smart platform for Summits with WebXR, gamification and an AI Concierge.']
+      },
+      {
+        year: 'Oct – Nov 2026',
         title: 'Global Nominee · NASA Space Apps Challenge',
         items: ['NISAR Hazard Watch: web explorer for NASA-ISRO radar evidence on a 3D globe.']
       },
       {
-        year: 'Hackathon',
-        title: 'Winner · Accenture Reinvention Hackathon',
-        items: ['KNET: smart platform for Summits with WebXR, gamification and an AI Concierge.']
-      },
-      {
-        year: '2024 – Present',
+        year: '2024 – 2025',
         title: 'Member · VCloud Javeriana',
         items: ['Cloud computing.', 'Virtualized environments.']
       },
@@ -476,8 +516,8 @@ const EN: Texts = {
     educationTitle: 'Education',
     education: [
       {
-        year: 'Graduate',
-        title: 'Systems Engineering',
+        year: '2023 – 2027',
+        title: 'B.Sc. in Systems Engineering',
         place: 'Pontificia Universidad Javeriana · Capstone: VITA+ (PROSOFI)'
       },
       { year: '2021 – 2023', title: 'Networking Technician', place: 'Centro Andino de Estudios Técnicos' },
@@ -500,7 +540,7 @@ const EN: Texts = {
     lead: 'The technologies I use to build end to end: interfaces, APIs, mobile apps, cloud and data analytics.',
     groups: [
       {
-        icon: 'device-desktop',
+        icon: 'layout',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
@@ -520,12 +560,12 @@ const EN: Texts = {
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'chart-pie',
+        icon: 'chart-bar',
         title: 'Data & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'K-means segmentation', 'PDF reporting', 'R']
       },
       {
-        icon: 'cube',
+        icon: 'box',
         title: '3D, XR & AI',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
@@ -533,7 +573,7 @@ const EN: Texts = {
     competenciesTitle: 'Strengths',
     competencies: [
       {
-        icon: 'users-group',
+        icon: 'users',
         title: 'Teamwork under pressure',
         description: 'International hackathon experience, shipping complete products with multidisciplinary teams.'
       },
@@ -543,9 +583,9 @@ const EN: Texts = {
         description: 'I pick up new technologies quickly (WebXR, CesiumJS, LLMs) and apply them in real projects.'
       },
       {
-        icon: 'language',
+        icon: 'world',
         title: 'Multilingual communication',
-        description: 'Native Spanish, B2 English and French for working with international teams.'
+        description: 'Native Spanish, C2 English (EF SET) and B2 French for working with international teams.'
       },
       {
         icon: 'file-text',
@@ -560,6 +600,8 @@ const EN: Texts = {
     lead: 'Real products built at hackathons, in my capstone project and in mobile development.',
     stackLabel: 'Technologies',
     opensInNewTab: '(opens in a new tab)',
+    readMore: 'Read more',
+    readLess: 'Show less',
     items: [
       {
         id: 'knet',
@@ -614,7 +656,7 @@ const EN: Texts = {
       },
       {
         id: 'looksoon',
-        image: 'assets/looksoon-transparent.png',
+        image: 'assets/looksoon-icon.png',
         icon: 'music',
         title: 'Looksoon',
         subtitle: 'Social network and music event management',
@@ -654,6 +696,19 @@ const EN: Texts = {
       { icon: 'map-pin', title: 'Location', subtitle: 'Bogotá, Colombia' }
     ]
   },
+  certifications: {
+    eyebrow: 'Credentials',
+    title: 'Badges & certifications',
+    lead: 'Continuous learning in cloud, infrastructure, artificial intelligence, SAP and data, verified by the issuing organizations.',
+    showAll: 'Show all certifications',
+    showLess: 'Show less',
+    credentialId: 'Credential ID',
+    skills: 'Skills',
+    issuedBy: 'Issued by',
+    issued: 'Issue date',
+    noDate: 'No date',
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  },
   footer: {
     tagline:
       'Systems Engineer · Full-Stack & Cloud / Data & BI · Infrastructure Managed New Associate at Accenture. I build digital products end to end and turn data into decisions.',
@@ -663,5 +718,23 @@ const EN: Texts = {
     backToTop: 'Back to top'
   }
 };
+
+/** Ordenadas de la más reciente a la más antigua. */
+export const CERTIFICATIONS: Certification[] = [
+  { name: 'Ansible Basics: Automation Technical Overview', issuer: 'Red Hat', logo: 'redhat', initials: 'RH', date: '2026-12', skills: ['Ansible'] },
+  { name: 'Claude Academy: Introduction to Model Context Protocol', issuer: 'Anthropic', logo: 'anthropic', initials: 'A', date: '2026-11', credentialId: '52307a9a4dad7596290f3d433e91e6e1' },
+  { name: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', logo: 'anthropic', initials: 'A', date: '2026-09', credentialId: 'd8d6937c9693ca426a8607421db3a3f0' },
+  { name: 'Cloud Practitioner - AWS SimuLearn', issuer: 'Amazon Web Services (AWS)', logo: 'aws', initials: 'AWS', date: '2026-09', skills: ['Amazon Web Services (AWS)', 'Cloud Computing'] },
+  { name: 'SAP ABAP RESTFUL INICIACIÓN', issuer: 'SAP', logo: 'sap', initials: 'SAP', date: '2026-04', credentialId: 'b49b2443-8f3e-49ab-ac2a-037a82a98df1', skills: ['RESTful WebServices', 'ABAP'] },
+  { name: 'Getting your first bitcoins', issuer: 'Plan B Networks', initials: 'PB', date: '2026-03', credentialId: 'BTC102', skills: ['Bitcoin wallets', 'Blockchain'] },
+  { name: 'The Bitcoin Journey', issuer: 'Plan B Networks', initials: 'PB', date: '2026-03', credentialId: 'BTC101', skills: ['Digital Wallets', 'Bitcoin Fundamentals'] },
+  { name: 'SAP Conceptos e Iniciación', issuer: 'Logali Group', initials: 'LG', date: '2025-06', credentialId: '684b6060-0368-4315-a51b-2df16c3dcfbb' },
+  { name: 'Introduction to Cloud', issuer: 'IBM SkillsBuild', initials: 'IBM', date: '2025-06', credentialId: 'be817c47a7c64f119a0c920d627af919', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Red Hat System Administration I (RH124 - RHA) - Ver. 9.3', issuer: 'Red Hat', logo: 'redhat', initials: 'RH', date: '2025-05' },
+  { name: 'Data Fundamentals', issuer: 'IBM', initials: 'IBM', date: '2025-01', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Introduction to Cybersecurity', issuer: 'Cisco', logo: 'cisco', initials: 'C', date: '2024-12', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Explore Emerging Tech', issuer: 'IBM', initials: 'IBM', date: '2024-11', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'EF SET English Certificate (C2 Proficient)', issuer: 'EF SET', initials: 'EF' }
+];
 
 export const TEXTS: Record<Lang, Texts> = { es: ES, en: EN };

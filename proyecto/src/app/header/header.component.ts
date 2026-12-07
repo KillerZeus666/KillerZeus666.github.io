@@ -64,7 +64,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize(): void {
-    if (window.innerWidth > 900) {
+    if (window.innerWidth > 1060) {
       this.closeMenu();
     }
   }

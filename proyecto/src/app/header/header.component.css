@@ -73,6 +73,7 @@
 }
 
 .nav-link {
+  white-space: nowrap;
   position: relative;
   display: inline-block;
   padding: 0.55rem 0.85rem;
@@ -169,7 +170,7 @@
 }
 
 /* Pantallas medianas: menos aire para que la barra no se apriete */
-@media (max-width: 1100px) and (min-width: 901px) {
+@media (max-width: 1200px) and (min-width: 1061px) {
   .brand-role {
     display: none;
   }
@@ -192,7 +193,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .menu-toggle {
     display: inline-grid;
     place-items: center;

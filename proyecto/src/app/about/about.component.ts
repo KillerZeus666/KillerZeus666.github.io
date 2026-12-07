@@ -11,7 +11,6 @@ type TabId = 'profile' | 'journey' | 'interests';
 export class AboutComponent {
   readonly texts$ = this.languageService.texts$;
   readonly tabs: TabId[] = ['profile', 'journey', 'interests'];
-  readonly reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   activeTab: TabId = 'profile';
 

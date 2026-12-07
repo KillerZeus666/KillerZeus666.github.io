@@ -19,7 +19,7 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    for (const id of ['home', 'about', 'skills', 'projects', 'contact']) {
+    for (const id of ['home', 'about', 'skills', 'projects', 'certifications', 'contact']) {
       expect(root.querySelectorAll(`#${id}`).length).toBe(1);
     }
   });

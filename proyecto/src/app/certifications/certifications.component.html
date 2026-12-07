@@ -1,0 +1,52 @@
+<div class="section container" *ngIf="texts$ | async as t">
+  <header class="section-head center" appReveal>
+    <p class="eyebrow">{{ t.certifications.eyebrow }}</p>
+    <h2 id="certifications-title" class="section-title">{{ t.certifications.title }}</h2>
+    <p class="section-lead">{{ t.certifications.lead }}</p>
+  </header>
+
+  <ul class="cert-grid" id="cert-list" #grid>
+    <li *ngFor="let c of visible; let i = index; trackBy: trackByName" class="cert-item" [class.is-new]="i >= initialVisible">
+      <article class="cert lift" tabindex="-1" [attr.aria-label]="c.name + ' · ' + c.issuer">
+        <div class="cert-head">
+          <span class="cert-logo" [attr.title]="t.certifications.issuedBy + ' ' + c.issuer">
+            <app-logo [name]="c.logo" [initials]="c.initials"></app-logo>
+          </span>
+          <div class="cert-titles">
+            <h3 class="cert-name">{{ c.name }}</h3>
+            <p class="cert-issuer">{{ c.issuer }}</p>
+          </div>
+        </div>
+
+        <dl class="cert-meta">
+          <div class="meta-row">
+            <dt><app-icon name="calendar" [size]="16"></app-icon><span class="visually-hidden">{{ t.certifications.issued }}</span></dt>
+            <dd>{{ formatDate(c.date, t.certifications.months, t.certifications.noDate) }}</dd>
+          </div>
+          <div class="meta-row" *ngIf="c.credentialId">
+            <dt><app-icon name="id" [size]="16"></app-icon><span class="visually-hidden">{{ t.certifications.credentialId }}</span></dt>
+            <dd class="cred-id" [attr.title]="t.certifications.credentialId">{{ c.credentialId }}</dd>
+          </div>
+        </dl>
+
+        <ul class="chip-list cert-skills" *ngIf="c.skills?.length" [attr.aria-label]="t.certifications.skills">
+          <li class="chip" *ngFor="let s of c.skills">{{ s }}</li>
+        </ul>
+      </article>
+    </li>
+  </ul>
+
+  <div class="cert-actions">
+    <button
+      type="button"
+      class="btn btn-outline"
+      aria-controls="cert-list"
+      [attr.aria-expanded]="expanded"
+      (click)="toggle()"
+    >
+      <app-icon name="certificate" [size]="18"></app-icon>
+      {{ expanded ? t.certifications.showLess : t.certifications.showAll + ' (' + certifications.length + ')' }}
+      <app-icon name="chevron-down" [size]="18" class="chevron" [class.up]="expanded"></app-icon>
+    </button>
+  </div>
+</div>

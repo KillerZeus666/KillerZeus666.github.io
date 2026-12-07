@@ -1,110 +1,80 @@
 <div class="section container" *ngIf="texts$ | async as t">
-  <div class="about-grid">
-    <div class="about-intro">
-      <header class="section-head" appReveal>
-        <p class="eyebrow">{{ t.about.eyebrow }}</p>
-        <h2 id="about-title" class="section-title">{{ t.about.title }}</h2>
-        <p class="section-lead">{{ t.about.lead }}</p>
-      </header>
+  <header class="section-head center" appReveal>
+    <p class="eyebrow">{{ t.about.eyebrow }}</p>
+    <h2 id="about-title" class="section-title">{{ t.about.title }}</h2>
+    <p class="section-lead">{{ t.about.lead }}</p>
+  </header>
 
-      <div class="lottie" aria-hidden="true" [appReveal]="1">
-        <dotlottie-player
-          src="https://lottie.host/5003d4a0-b475-4dde-9629-d7bd9c9133b2/qDnqnuP1JM.lottie"
-          background="transparent"
-          speed="1"
-          style="width: 100%; height: 100%"
-          loop
-          [attr.autoplay]="reduceMotion ? null : ''"
-        ></dotlottie-player>
+  <div class="about-tabs" [appReveal]="1">
+    <div class="tab-bar" role="tablist" [attr.aria-label]="t.about.tabsLabel" (keydown)="onTabKeydown($event)">
+      <span class="tab-indicator" aria-hidden="true" [style.transform]="'translateX(calc(' + activeIndex + ' * (100% + 4px)))'"></span>
+      <button
+        *ngFor="let tab of tabs"
+        #tabButton
+        type="button"
+        role="tab"
+        class="tab"
+        [id]="'tab-' + tab"
+        [attr.aria-controls]="'panel-' + tab"
+        [attr.aria-selected]="activeTab === tab"
+        [attr.tabindex]="activeTab === tab ? 0 : -1"
+        [class.active]="activeTab === tab"
+        (click)="setTab(tab)"
+      >{{ t.about.tabs[tab] }}</button>
+    </div>
+
+    <!-- PERFIL: dos columnas; el objetivo ocupa el ancho completo -->
+    <div *ngIf="activeTab === 'profile'" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" class="panel">
+      <dl class="profile-list">
+        <div class="profile-row lift" *ngFor="let row of t.about.profile; let last = last" [class.wide]="last">
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.value }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- TRAYECTORIA: experiencia y formación lado a lado -->
+    <div *ngIf="activeTab === 'journey'" id="panel-journey" role="tabpanel" aria-labelledby="tab-journey" tabindex="0" class="panel">
+      <div class="journey">
+        <div class="journey-col">
+          <h3 class="timeline-title">
+            <span class="icon-tile"><app-icon name="briefcase"></app-icon></span> {{ t.about.experienceTitle }}
+          </h3>
+          <ol class="timeline">
+            <li class="timeline-item lift" *ngFor="let item of t.about.experience">
+              <span class="timeline-year">{{ item.year }}</span>
+              <h4 class="timeline-heading">{{ item.title }}</h4>
+              <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
+              <ul *ngIf="item.items?.length" class="timeline-points">
+                <li *ngFor="let p of item.items">{{ p }}</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="journey-col">
+          <h3 class="timeline-title">
+            <span class="icon-tile"><app-icon name="school"></app-icon></span> {{ t.about.educationTitle }}
+          </h3>
+          <ol class="timeline">
+            <li class="timeline-item lift" *ngFor="let item of t.about.education">
+              <span class="timeline-year">{{ item.year }}</span>
+              <h4 class="timeline-heading">{{ item.title }}</h4>
+              <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </div>
 
-    <div class="about-tabs" [appReveal]="1">
-      <div class="tab-bar" role="tablist" [attr.aria-label]="t.about.tabsLabel" (keydown)="onTabKeydown($event)">
-        <span class="tab-indicator" aria-hidden="true" [style.transform]="'translateX(calc(' + activeIndex + ' * (100% + 4px)))'"></span>
-        <button
-          *ngFor="let tab of tabs"
-          #tabButton
-          type="button"
-          role="tab"
-          class="tab"
-          [id]="'tab-' + tab"
-          [attr.aria-controls]="'panel-' + tab"
-          [attr.aria-selected]="activeTab === tab"
-          [attr.tabindex]="activeTab === tab ? 0 : -1"
-          [class.active]="activeTab === tab"
-          (click)="setTab(tab)"
-        >{{ t.about.tabs[tab] }}</button>
-      </div>
-
-      <!-- PERFIL -->
-      <div
-        *ngIf="activeTab === 'profile'"
-        id="panel-profile"
-        role="tabpanel"
-        aria-labelledby="tab-profile"
-        tabindex="0"
-        class="panel"
-      >
-        <dl class="profile-list">
-          <div class="profile-row lift" *ngFor="let row of t.about.profile">
-            <dt>{{ row.label }}</dt>
-            <dd>{{ row.value }}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <!-- TRAYECTORIA -->
-      <div
-        *ngIf="activeTab === 'journey'"
-        id="panel-journey"
-        role="tabpanel"
-        aria-labelledby="tab-journey"
-        tabindex="0"
-        class="panel"
-      >
-        <h3 class="timeline-title">
-          <span class="icon-tile"><app-icon name="briefcase"></app-icon></span> {{ t.about.experienceTitle }}
-        </h3>
-        <ol class="timeline">
-          <li class="timeline-item lift" *ngFor="let item of t.about.experience">
-            <span class="timeline-year">{{ item.year }}</span>
-            <h4 class="timeline-heading">{{ item.title }}</h4>
-            <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
-            <ul *ngIf="item.items?.length" class="timeline-points">
-              <li *ngFor="let p of item.items">{{ p }}</li>
-            </ul>
-          </li>
-        </ol>
-
-        <h3 class="timeline-title">
-          <span class="icon-tile"><app-icon name="school"></app-icon></span> {{ t.about.educationTitle }}
-        </h3>
-        <ol class="timeline">
-          <li class="timeline-item lift" *ngFor="let item of t.about.education">
-            <span class="timeline-year">{{ item.year }}</span>
-            <h4 class="timeline-heading">{{ item.title }}</h4>
-            <p *ngIf="item.place" class="timeline-place">{{ item.place }}</p>
-          </li>
-        </ol>
-      </div>
-
-      <!-- INTERESES -->
-      <div
-        *ngIf="activeTab === 'interests'"
-        id="panel-interests"
-        role="tabpanel"
-        aria-labelledby="tab-interests"
-        tabindex="0"
-        class="panel"
-      >
-        <ul class="interests">
-          <li class="interest lift" *ngFor="let item of t.about.interests">
-            <span class="icon-tile lg"><app-icon [name]="item.icon" [size]="22"></app-icon></span>
-            <span>{{ item.label }}</span>
-          </li>
-        </ul>
-      </div>
+    <!-- INTERESES -->
+    <div *ngIf="activeTab === 'interests'" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" class="panel">
+      <ul class="interests">
+        <li class="interest lift" *ngFor="let item of t.about.interests">
+          <span class="icon-tile lg"><app-icon [name]="item.icon" [size]="22"></app-icon></span>
+          <span>{{ item.label }}</span>
+        </li>
+      </ul>
     </div>
   </div>
 </div>

@@ -1,0 +1,162 @@
+:host {
+  display: block;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.1rem);
+  list-style: none;
+}
+
+.cert-item {
+  display: flex;
+  min-width: 0;
+}
+
+/* Las credenciales que aparecen al desplegar entran con un fundido suave */
+.cert-item.is-new {
+  animation: certIn 0.45s var(--ease) backwards;
+}
+
+.cert-item.is-new:nth-child(3n + 2) { animation-delay: 0.05s; }
+.cert-item.is-new:nth-child(3n) { animation-delay: 0.1s; }
+
+@keyframes certIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius);
+  background: rgba(23, 19, 45, 0.78);
+  border: 1px solid var(--border);
+  outline-offset: 2px;
+}
+
+.cert-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+/* Logo del emisor: mismo tile para logos oficiales e iniciales */
+.cert-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(171, 73, 204, 0.42);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.cert:hover .cert-logo {
+  color: var(--blue-2);
+  border-color: var(--border-strong);
+  background: rgba(30, 145, 237, 0.1);
+}
+
+.cert-titles {
+  min-width: 0;
+}
+
+.cert-name {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variation-settings: normal;
+}
+
+.cert-issuer {
+  margin-top: 0.15rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--blue-2);
+}
+
+.cert-meta {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.meta-row dt {
+  display: inline-flex;
+  padding-top: 0.15rem;
+  color: var(--lavender);
+}
+
+.cred-id {
+  min-width: 0;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
+.cert-skills {
+  margin-top: auto;
+}
+
+.cert-skills .chip {
+  font-size: 0.74rem;
+  padding: 0.22rem 0.6rem;
+}
+
+.cert-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.chevron {
+  transition: transform var(--dur) var(--ease);
+}
+
+.chevron.up {
+  transform: rotate(180deg);
+}
+
+/* El ícono del botón no se desplaza: el chevron indica el estado */
+.cert-actions .btn:hover app-icon {
+  transform: none;
+}
+
+.cert-actions .btn:hover .chevron.up {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1000px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-actions .btn {
+    width: 100%;
+  }
+}

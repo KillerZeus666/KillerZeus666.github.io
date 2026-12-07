@@ -31,18 +31,6 @@
       </a>
     </div>
 
-    <div class="socials enter enter-4">
-      <span class="socials-label">{{ t.hero.socialLabel }}</span>
-      <a class="icon-link" [href]="links.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <app-icon name="brand-github"></app-icon>
-      </a>
-      <a class="icon-link" [href]="'mailto:' + links.email" [attr.aria-label]="'Email: ' + links.email">
-        <app-icon name="mail"></app-icon>
-      </a>
-      <a class="icon-link" [href]="links.whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-        <app-icon name="brand-whatsapp"></app-icon>
-      </a>
-    </div>
   </div>
 
   <div class="hero-visual enter enter-2">
@@ -55,19 +43,16 @@
         height="320"
         fetchpriority="high"
       />
-      <span class="orbit orbit-1 icon-tile lg" aria-hidden="true"><app-icon name="brand-angular" [size]="22"></app-icon></span>
-      <span class="orbit orbit-2 icon-tile lg" aria-hidden="true"><app-icon name="brand-react" [size]="22"></app-icon></span>
-      <span class="orbit orbit-3 icon-tile lg" aria-hidden="true"><app-icon name="cloud" [size]="22"></app-icon></span>
-      <span class="orbit orbit-4 icon-tile lg" aria-hidden="true"><app-icon name="chart-bar" [size]="22"></app-icon></span>
     </div>
   </div>
 
   <div class="stats enter enter-4">
-    <h2 class="visually-hidden">{{ t.hero.statsTitle }}</h2>
+    <h2 class="stats-title">{{ t.hero.statsTitle }}</h2>
     <ul class="stats-grid">
-      <li class="stat lift" *ngFor="let s of t.hero.stats">
+      <li class="stat" *ngFor="let s of t.hero.stats">
         <span class="stat-value gradient-text">{{ s.value }}</span>
         <span class="stat-label">{{ s.label }}</span>
+        <span class="stat-meta" *ngIf="s.meta">{{ s.meta }}</span>
       </li>
     </ul>
   </div>

@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { LanguageService } from '../services/language.service';
-import { LINKS } from '../i18n';
 
 @Component({
   selector: 'app-hero',
@@ -10,7 +9,6 @@ import { LINKS } from '../i18n';
 })
 export class HeroComponent implements OnInit, OnDestroy {
   readonly texts$ = this.languageService.texts$;
-  readonly links = LINKS;
 
   /** Parte del titular ya "escrita" por el efecto de máquina de escribir. */
   typed = '';

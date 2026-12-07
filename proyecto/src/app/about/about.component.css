@@ -2,16 +2,8 @@
   display: block;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-}
-
-.lottie {
-  width: min(100%, 320px);
-  aspect-ratio: 1;
+.about-tabs {
+  max-width: 1040px;
   margin-inline: auto;
 }
 
@@ -22,7 +14,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  margin-bottom: 1.5rem;
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(23, 19, 45, 0.8);
@@ -101,13 +94,19 @@
 /* ----- Perfil ----- */
 .profile-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+}
+
+.profile-row.wide {
+  grid-column: 1 / -1;
 }
 
 .profile-row {
   display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 1rem;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
   padding: 0.95rem 1.15rem;
   border-radius: var(--radius);
   background: rgba(23, 19, 45, 0.75);
@@ -125,6 +124,17 @@
 }
 
 /* ----- Trayectoria ----- */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.journey-col {
+  min-width: 0;
+}
+
 .timeline-title {
   display: flex;
   align-items: center;
@@ -133,9 +143,6 @@
   margin: 0.5rem 0 1rem;
 }
 
-.timeline-title:not(:first-child) {
-  margin-top: 2rem;
-}
 
 .timeline {
   position: relative;
@@ -203,9 +210,11 @@
 /* ----- Intereses ----- */
 .interests {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   list-style: none;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .interest {
@@ -222,13 +231,14 @@
 }
 
 /* ----- Responsive ----- */
-@media (max-width: 900px) {
-  .about-grid {
+@media (max-width: 860px) {
+  .journey,
+  .profile-list {
     grid-template-columns: 1fr;
   }
 
-  .lottie {
-    width: min(100%, 220px);
+  .journey-col + .journey-col {
+    margin-top: 0.5rem;
   }
 }
 

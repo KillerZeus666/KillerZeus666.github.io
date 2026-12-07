@@ -10,7 +10,20 @@ import { Project } from '../i18n';
 export class ProjectsComponent {
   readonly texts$ = this.languageService.texts$;
 
+  /** Proyectos con la descripción completa desplegada. */
+  private readonly expanded = new Set<string>();
+
   constructor(private readonly languageService: LanguageService) {}
+
+  isExpanded(id: string): boolean {
+    return this.expanded.has(id);
+  }
+
+  toggle(id: string): void {
+    if (!this.expanded.delete(id)) {
+      this.expanded.add(id);
+    }
+  }
 
   trackById(_: number, project: Project): string {
     return project.id;

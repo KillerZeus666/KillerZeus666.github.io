@@ -1,4 +1,4 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 
@@ -12,12 +12,16 @@ import { ContactComponent } from './contact/contact.component';
 import { FooterComponent } from './footer/footer.component';
 import { IconComponent } from './icon/icon.component';
 import { RevealDirective } from './reveal.directive';
+import { LogoComponent } from './icon/logo.component';
+import { CertificationsComponent } from './certifications/certifications.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     IconComponent,
+    LogoComponent,
     RevealDirective,
+    CertificationsComponent,
     HeaderComponent,
     HeroComponent,
     AboutComponent,
@@ -28,8 +32,6 @@ import { RevealDirective } from './reveal.directive';
   ],
   imports: [BrowserModule, FormsModule],
   providers: [],
-  bootstrap: [AppComponent],
-  // Necesario para el web component <dotlottie-player>
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  bootstrap: [AppComponent]
 })
 export class AppModule {}
