@@ -1,3 +1,4 @@
+import { TimelineDirective } from './timeline.directive';
 import { RevealDirective } from '../reveal.directive';
 import { IconComponent } from '../icon/icon.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -11,7 +12,7 @@ describe('AboutComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AboutComponent, IconComponent, RevealDirective],
+      declarations: [AboutComponent, IconComponent, RevealDirective, TimelineDirective],
       schemas: [CUSTOM_ELEMENTS_SCHEMA]
     });
     fixture = TestBed.createComponent(AboutComponent);

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CertificationsComponent } from './certifications.component';
 import { IconComponent } from '../icon/icon.component';
-import { LogoComponent } from '../icon/logo.component';
 import { RevealDirective } from '../reveal.directive';
 import { CERTIFICATIONS } from '../i18n';
 
@@ -10,7 +9,7 @@ describe('CertificationsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CertificationsComponent, IconComponent, LogoComponent, RevealDirective]
+      declarations: [CertificationsComponent, IconComponent, RevealDirective]
     });
     fixture = TestBed.createComponent(CertificationsComponent);
     fixture.detectChanges();

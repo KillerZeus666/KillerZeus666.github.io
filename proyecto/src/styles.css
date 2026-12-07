@@ -34,7 +34,7 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-glow: 0 10px 34px rgba(127, 0, 178, 0.35);
   --header-h: 72px;
-  --container: 1160px;
+  --container: 1120px;
 
   /* Movimiento: una sola curva y duración para todo el sitio */
   --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
@@ -178,17 +178,17 @@ main[id] {
 
 @media (min-width: 1600px) {
   :root {
-    --container: 1280px;
+    --container: 1200px;
   }
 }
 
 .section {
-  padding-block: clamp(4rem, 9vw, 6.5rem);
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
 
 .section-head {
-  max-width: 720px;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
+  max-width: 680px;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
 .section-head.center {
@@ -200,7 +200,7 @@ main[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -217,14 +217,14 @@ main[id] {
 }
 
 .section-title {
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
   font-weight: 700;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
 }
 
 .section-lead {
   color: var(--muted);
-  font-size: 1.075rem;
+  font-size: 1rem;
 }
 
 .gradient-text {
@@ -241,12 +241,12 @@ main[id] {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.7rem 1.35rem;
+  min-height: 44px;
+  padding: 0.62rem 1.25rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
   font-weight: 600;
-  font-size: 0.97rem;
+  font-size: 0.94rem;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -304,9 +304,9 @@ main[id] {
 }
 
 .btn-sm {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
+  min-height: 36px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.86rem;
 }
 
 .btn[disabled] {

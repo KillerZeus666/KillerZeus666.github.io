@@ -7,13 +7,32 @@
 
   <ul class="groups">
     <li *ngFor="let g of t.skills.groups; let i = index" [appReveal]="i % 3">
-      <div class="group card lift">
-        <h3 class="group-title">
-          <span class="icon-tile"><app-icon [name]="g.icon"></app-icon></span>
-          {{ g.title }}
-        </h3>
-        <ul class="chip-list">
-          <li class="chip" *ngFor="let item of g.items">{{ item }}</li>
+      <div class="group">
+        <div class="group-head">
+          <span class="icon-tile"><app-icon [name]="g.icon" [size]="20"></app-icon></span>
+          <h3 class="group-title">{{ g.title }}</h3>
+          <span class="group-count" aria-hidden="true">{{ g.items.length }}</span>
+        </div>
+        <ul class="tech-list">
+          <li
+            class="tech"
+            *ngFor="let item of g.items"
+            [class.has-logo]="logos[item]"
+            [style.--brand]="logos[item]?.color"
+          >
+            <svg
+              *ngIf="logos[item] as logo; else dot"
+              class="tech-logo"
+              xmlns="http://www.w3.org/2000/svg"
+              [attr.viewBox]="logo.viewBox"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              [innerHTML]="logo.svg"
+            ></svg>
+            <ng-template #dot><span class="tech-dot" aria-hidden="true"></span></ng-template>
+            <span class="tech-name">{{ item }}</span>
+          </li>
         </ul>
       </div>
     </li>
@@ -23,7 +42,7 @@
   <ul class="competencies">
     <li *ngFor="let c of t.skills.competencies; let i = index" [appReveal]="i % 2">
       <div class="competency lift">
-        <span class="icon-tile"><app-icon [name]="c.icon"></app-icon></span>
+        <span class="icon-tile"><app-icon [name]="c.icon" [size]="20"></app-icon></span>
         <div>
           <h4>{{ c.title }}</h4>
           <p>{{ c.description }}</p>

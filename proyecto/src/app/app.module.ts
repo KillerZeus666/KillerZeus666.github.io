@@ -12,15 +12,15 @@ import { ContactComponent } from './contact/contact.component';
 import { FooterComponent } from './footer/footer.component';
 import { IconComponent } from './icon/icon.component';
 import { RevealDirective } from './reveal.directive';
-import { LogoComponent } from './icon/logo.component';
+import { TimelineDirective } from './about/timeline.directive';
 import { CertificationsComponent } from './certifications/certifications.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     IconComponent,
-    LogoComponent,
     RevealDirective,
+    TimelineDirective,
     CertificationsComponent,
     HeaderComponent,
     HeroComponent,

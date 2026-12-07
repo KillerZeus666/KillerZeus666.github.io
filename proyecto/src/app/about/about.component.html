@@ -40,7 +40,7 @@
           <h3 class="timeline-title">
             <span class="icon-tile"><app-icon name="briefcase"></app-icon></span> {{ t.about.experienceTitle }}
           </h3>
-          <ol class="timeline">
+          <ol class="timeline" appTimeline>
             <li class="timeline-item lift" *ngFor="let item of t.about.experience">
               <span class="timeline-year">{{ item.year }}</span>
               <h4 class="timeline-heading">{{ item.title }}</h4>
@@ -56,7 +56,7 @@
           <h3 class="timeline-title">
             <span class="icon-tile"><app-icon name="school"></app-icon></span> {{ t.about.educationTitle }}
           </h3>
-          <ol class="timeline">
+          <ol class="timeline" appTimeline>
             <li class="timeline-item lift" *ngFor="let item of t.about.education">
               <span class="timeline-year">{{ item.year }}</span>
               <h4 class="timeline-heading">{{ item.title }}</h4>
@@ -71,7 +71,7 @@
     <div *ngIf="activeTab === 'interests'" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" class="panel">
       <ul class="interests">
         <li class="interest lift" *ngFor="let item of t.about.interests">
-          <span class="icon-tile lg"><app-icon [name]="item.icon" [size]="22"></app-icon></span>
+          <span class="interest-icon"><app-icon [name]="item.icon" [size]="20" [stroke]="1.5"></app-icon></span>
           <span>{{ item.label }}</span>
         </li>
       </ul>

@@ -1,5 +1,4 @@
 import { IconName } from './icon/icons';
-import { LogoName } from './icon/logos';
 
 export type Lang = 'es' | 'en';
 export type SectionId = 'home' | 'about' | 'skills' | 'projects' | 'certifications' | 'contact';
@@ -44,9 +43,8 @@ export interface Project {
 export interface Certification {
   name: string;
   issuer: string;
-  /** Logo oficial (icon/logos.ts); si no hay uno en una librería estándar se muestran iniciales */
-  logo?: LogoName;
-  initials: string;
+  /** Logo oficial del emisor en src/assets/logos */
+  logo: string;
   date?: string;
   credentialId?: string;
   skills?: string[];
@@ -72,8 +70,6 @@ export interface Texts {
     ctaProjects: string;
     ctaContact: string;
     imageAlt: string;
-    statsTitle: string;
-    stats: { value: string; label: string; meta?: string }[];
   };
   about: {
     eyebrow: string;
@@ -168,14 +164,7 @@ const ES: Texts = {
       'Diseño y construyo productos web y móviles de punta a punta, de la interfaz a la nube, y convierto datos en decisiones con analítica visual. Ganadora del Accenture Reinvention Hackathon y Global Nominee del NASA Space Apps Challenge 2026.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Contáctame',
-    imageAlt: 'Fotografía de Katheryn Guasca',
-    statsTitle: 'En resumen',
-    stats: [
-      { value: '4', label: 'proyectos destacados' },
-      { value: '1.º', label: 'Accenture Reinvention Hackathon', meta: 'Nov 2026' },
-      { value: 'NASA', label: 'Global Nominee · Space Apps 2026', meta: 'Oct – Nov 2026' },
-      { value: '3', label: 'idiomas: ES · EN · FR' }
-    ]
+    imageAlt: 'Fotografía de Katheryn Guasca'
   },
   about: {
     eyebrow: 'Perfil',
@@ -238,10 +227,10 @@ const ES: Texts = {
       { year: '2008 – 2022', title: 'Bachillerato académico', place: 'Colegio Bilingüe Ciudad Montes' }
     ],
     interests: [
-      { icon: 'device-tv', label: 'Ver series' },
+      { icon: 'movie', label: 'Ver series' },
       { icon: 'bike', label: 'Montar bicicleta' },
-      { icon: 'headphones', label: 'Escuchar música' },
-      { icon: 'device-gamepad-2', label: 'Videojuegos' },
+      { icon: 'music', label: 'Escuchar música' },
+      { icon: 'device-gamepad', label: 'Videojuegos' },
       { icon: 'walk', label: 'Caminar' },
       { icon: 'ping-pong', label: 'Tenis de mesa' }
     ]
@@ -456,14 +445,7 @@ const EN: Texts = {
       'I design and build web and mobile products end to end, from the interface to the cloud, and turn data into decisions through visual analytics. Winner of the Accenture Reinvention Hackathon and Global Nominee at NASA Space Apps Challenge 2026.',
     ctaProjects: 'View projects',
     ctaContact: 'Contact me',
-    imageAlt: 'Photo of Katheryn Guasca',
-    statsTitle: 'At a glance',
-    stats: [
-      { value: '4', label: 'featured projects' },
-      { value: '1st', label: 'Accenture Reinvention Hackathon', meta: 'Nov 2026' },
-      { value: 'NASA', label: 'Global Nominee · Space Apps 2026', meta: 'Oct – Nov 2026' },
-      { value: '3', label: 'languages: ES · EN · FR' }
-    ]
+    imageAlt: 'Photo of Katheryn Guasca'
   },
   about: {
     eyebrow: 'Profile',
@@ -526,10 +508,10 @@ const EN: Texts = {
       { year: '2008 – 2022', title: 'High School', place: 'Colegio Bilingüe Ciudad Montes' }
     ],
     interests: [
-      { icon: 'device-tv', label: 'Watching series' },
+      { icon: 'movie', label: 'Watching series' },
       { icon: 'bike', label: 'Cycling' },
-      { icon: 'headphones', label: 'Music' },
-      { icon: 'device-gamepad-2', label: 'Video games' },
+      { icon: 'music', label: 'Music' },
+      { icon: 'device-gamepad', label: 'Video games' },
       { icon: 'walk', label: 'Walking' },
       { icon: 'ping-pong', label: 'Table tennis' }
     ]
@@ -721,20 +703,20 @@ const EN: Texts = {
 
 /** Ordenadas de la más reciente a la más antigua. */
 export const CERTIFICATIONS: Certification[] = [
-  { name: 'Ansible Basics: Automation Technical Overview', issuer: 'Red Hat', logo: 'redhat', initials: 'RH', date: '2026-12', skills: ['Ansible'] },
-  { name: 'Claude Academy: Introduction to Model Context Protocol', issuer: 'Anthropic', logo: 'anthropic', initials: 'A', date: '2026-11', credentialId: '52307a9a4dad7596290f3d433e91e6e1' },
-  { name: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', logo: 'anthropic', initials: 'A', date: '2026-09', credentialId: 'd8d6937c9693ca426a8607421db3a3f0' },
-  { name: 'Cloud Practitioner - AWS SimuLearn', issuer: 'Amazon Web Services (AWS)', logo: 'aws', initials: 'AWS', date: '2026-09', skills: ['Amazon Web Services (AWS)', 'Cloud Computing'] },
-  { name: 'SAP ABAP RESTFUL INICIACIÓN', issuer: 'SAP', logo: 'sap', initials: 'SAP', date: '2026-04', credentialId: 'b49b2443-8f3e-49ab-ac2a-037a82a98df1', skills: ['RESTful WebServices', 'ABAP'] },
-  { name: 'Getting your first bitcoins', issuer: 'Plan B Networks', initials: 'PB', date: '2026-03', credentialId: 'BTC102', skills: ['Bitcoin wallets', 'Blockchain'] },
-  { name: 'The Bitcoin Journey', issuer: 'Plan B Networks', initials: 'PB', date: '2026-03', credentialId: 'BTC101', skills: ['Digital Wallets', 'Bitcoin Fundamentals'] },
-  { name: 'SAP Conceptos e Iniciación', issuer: 'Logali Group', initials: 'LG', date: '2025-06', credentialId: '684b6060-0368-4315-a51b-2df16c3dcfbb' },
-  { name: 'Introduction to Cloud', issuer: 'IBM SkillsBuild', initials: 'IBM', date: '2025-06', credentialId: 'be817c47a7c64f119a0c920d627af919', skills: ['Networking', 'Artificial Intelligence (AI)'] },
-  { name: 'Red Hat System Administration I (RH124 - RHA) - Ver. 9.3', issuer: 'Red Hat', logo: 'redhat', initials: 'RH', date: '2025-05' },
-  { name: 'Data Fundamentals', issuer: 'IBM', initials: 'IBM', date: '2025-01', skills: ['Networking', 'Artificial Intelligence (AI)'] },
-  { name: 'Introduction to Cybersecurity', issuer: 'Cisco', logo: 'cisco', initials: 'C', date: '2024-12', skills: ['Networking', 'Artificial Intelligence (AI)'] },
-  { name: 'Explore Emerging Tech', issuer: 'IBM', initials: 'IBM', date: '2024-11', skills: ['Networking', 'Artificial Intelligence (AI)'] },
-  { name: 'EF SET English Certificate (C2 Proficient)', issuer: 'EF SET', initials: 'EF' }
+  { name: 'Ansible Basics: Automation Technical Overview', issuer: 'Red Hat', logo: 'assets/logos/redhat.svg', date: '2026-12', skills: ['Ansible'] },
+  { name: 'Claude Academy: Introduction to Model Context Protocol', issuer: 'Anthropic', logo: 'assets/logos/anthropic.svg', date: '2026-11', credentialId: '52307a9a4dad7596290f3d433e91e6e1' },
+  { name: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', logo: 'assets/logos/anthropic.svg', date: '2026-09', credentialId: 'd8d6937c9693ca426a8607421db3a3f0' },
+  { name: 'Cloud Practitioner - AWS SimuLearn', issuer: 'Amazon Web Services (AWS)', logo: 'assets/logos/aws.svg', date: '2026-09', skills: ['Amazon Web Services (AWS)', 'Cloud Computing'] },
+  { name: 'SAP ABAP RESTFUL INICIACIÓN', issuer: 'SAP', logo: 'assets/logos/sap.svg', date: '2026-04', credentialId: 'b49b2443-8f3e-49ab-ac2a-037a82a98df1', skills: ['RESTful WebServices', 'ABAP'] },
+  { name: 'Getting your first bitcoins', issuer: 'Plan B Networks', logo: 'assets/logos/planb.svg', date: '2026-03', credentialId: 'BTC102', skills: ['Bitcoin wallets', 'Blockchain'] },
+  { name: 'The Bitcoin Journey', issuer: 'Plan B Networks', logo: 'assets/logos/planb.svg', date: '2026-03', credentialId: 'BTC101', skills: ['Digital Wallets', 'Bitcoin Fundamentals'] },
+  { name: 'SAP Conceptos e Iniciación', issuer: 'Logali Group', logo: 'assets/logos/logali.png', date: '2025-06', credentialId: '684b6060-0368-4315-a51b-2df16c3dcfbb' },
+  { name: 'Introduction to Cloud', issuer: 'IBM SkillsBuild', logo: 'assets/logos/ibm.svg', date: '2025-06', credentialId: 'be817c47a7c64f119a0c920d627af919', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Red Hat System Administration I (RH124 - RHA) - Ver. 9.3', issuer: 'Red Hat', logo: 'assets/logos/redhat.svg', date: '2025-05' },
+  { name: 'Data Fundamentals', issuer: 'IBM', logo: 'assets/logos/ibm.svg', date: '2025-01', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Introduction to Cybersecurity', issuer: 'Cisco', logo: 'assets/logos/cisco.svg', date: '2024-12', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'Explore Emerging Tech', issuer: 'IBM', logo: 'assets/logos/ibm.svg', date: '2024-11', skills: ['Networking', 'Artificial Intelligence (AI)'] },
+  { name: 'EF SET English Certificate (C2 Proficient)', issuer: 'EF SET', logo: 'assets/logos/efset.svg' }
 ];
 
 export const TEXTS: Record<Lang, Texts> = { es: ES, en: EN };

@@ -10,7 +10,7 @@
       <article class="cert lift" tabindex="-1" [attr.aria-label]="c.name + ' · ' + c.issuer">
         <div class="cert-head">
           <span class="cert-logo" [attr.title]="t.certifications.issuedBy + ' ' + c.issuer">
-            <app-logo [name]="c.logo" [initials]="c.initials"></app-logo>
+            <img [src]="c.logo" [alt]="c.issuer" width="40" height="40" loading="lazy" decoding="async" />
           </span>
           <div class="cert-titles">
             <h3 class="cert-name">{{ c.name }}</h3>
