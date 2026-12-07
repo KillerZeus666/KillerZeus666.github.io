@@ -6,7 +6,7 @@ type TabId = 'profile' | 'journey' | 'interests';
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.css']
+  styleUrls: ['./about.component.css', './profile-card.css']
 })
 export class AboutComponent {
   readonly texts$ = this.languageService.texts$;

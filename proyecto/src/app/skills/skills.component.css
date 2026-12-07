@@ -51,10 +51,28 @@
   transform: scaleX(1);
 }
 
-.group:hover .icon-tile {
-  color: var(--blue-2);
-  border-color: var(--border-strong);
-  background: rgba(30, 145, 237, 0.12);
+/* Ícono de área: mosaico con degradado de marca, trazo nítido en blanco */
+.area-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-2) 45%, var(--blue) 100%);
+  box-shadow: 0 6px 16px rgba(127, 0, 178, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.groups > li:nth-child(even) .area-icon {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple-2) 100%);
+}
+
+.group:hover .area-icon {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 10px 22px rgba(30, 145, 237, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .group-head {
@@ -139,38 +157,126 @@
 }
 
 /* ----- Competencias ----- */
-.competencies-title {
-  font-size: 1.25rem;
-  margin: clamp(2.25rem, 4vw, 3rem) 0 1rem;
+.competencies-block {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.competencies-head {
+  margin-bottom: 1.25rem;
   text-align: center;
+}
+
+.competencies-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+}
+
+.competencies-lead {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .competencies {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
   list-style: none;
 }
 
 .competency {
+  position: relative;
   display: flex;
-  gap: 0.9rem;
+  flex-direction: column;
+  gap: 0.55rem;
   width: 100%;
   min-width: 0;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius);
-  background: rgba(23, 19, 45, 0.75);
-  border: 1px solid var(--border);
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgba(20, 16, 40, 0.92), rgba(20, 16, 40, 0.92)) padding-box,
+    linear-gradient(160deg, rgba(171, 73, 204, 0.55), rgba(255, 255, 255, 0.06) 45%, rgba(30, 145, 237, 0.45)) border-box;
+  border: 1px solid transparent;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.competency:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(127, 0, 178, 0.18);
+}
+
+.competency-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.competency-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--blue-2);
+  background: rgba(30, 145, 237, 0.1);
+  border: 1px solid rgba(76, 161, 245, 0.35);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.competency:hover .competency-icon {
+  color: #fff;
+  background: var(--blue);
+}
+
+.competency-index {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.55;
 }
 
 .competency h4 {
-  font-size: 0.97rem;
-  margin-bottom: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variation-settings: normal;
 }
 
 .competency p {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.competency-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  list-style: none;
+}
+
+.competency-tags li {
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--lavender);
+  background: rgba(127, 0, 178, 0.14);
+  border: 1px solid rgba(171, 73, 204, 0.35);
+}
+
+@media (max-width: 1100px) {
+  .competencies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 960px) {
@@ -183,12 +289,5 @@
   .groups,
   .competencies {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 380px) {
-  .competency {
-    flex-direction: column;
-    gap: 0.75rem;
   }
 }

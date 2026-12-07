@@ -77,6 +77,7 @@ export interface Texts {
     lead: string;
     tabsLabel: string;
     tabs: { profile: string; journey: string; interests: string };
+    card: { label: string; org: string; footer: string };
     profile: { label: string; value: string }[];
     experienceTitle: string;
     experience: TimelineItem[];
@@ -90,7 +91,8 @@ export interface Texts {
     lead: string;
     groups: { icon: IconName; title: string; items: string[] }[];
     competenciesTitle: string;
-    competencies: { icon: IconName; title: string; description: string }[];
+    competenciesLead: string;
+    competencies: { icon: IconName; title: string; description: string; tags: string[] }[];
   };
   projects: {
     eyebrow: string;
@@ -173,6 +175,7 @@ const ES: Texts = {
       'Soy Ingeniera de Sistemas de la Pontificia Universidad Javeriana (Bogotá). Trabajo en todo el ciclo de un producto: interfaces en Angular y React, APIs con Java y Spring Boot, apps Android en Kotlin, despliegue en la nube y paneles de analítica que ayudan a tomar decisiones. Actualmente trabajo en Accenture como Infrastructure Managed New Associate.',
     tabsLabel: 'Secciones de mi perfil',
     tabs: { profile: 'Perfil', journey: 'Trayectoria', interests: 'Intereses' },
+    card: { label: 'Perfil profesional', org: 'Accenture', footer: 'Ingeniería de Sistemas · Bogotá, Colombia' },
     profile: [
       { label: 'Nombre', value: 'Katheryn Sofia Guasca' },
       { label: 'Profesión', value: 'Ingeniera de Sistemas · Pontificia Universidad Javeriana' },
@@ -241,57 +244,66 @@ const ES: Texts = {
     lead: 'Las tecnologías con las que construyo de punta a punta: interfaces, APIs, apps móviles, nube y analítica de datos.',
     groups: [
       {
-        icon: 'layout',
+        icon: 'app-window',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
       {
-        icon: 'server',
+        icon: 'server-2',
         title: 'Backend',
         items: ['Java 17', 'Spring Boot', 'Spring Cloud Gateway', 'APIs REST', 'JWT', 'SSE']
       },
       {
-        icon: 'device-mobile',
+        icon: 'device-mobile-code',
         title: 'Móvil',
         items: ['Kotlin', 'Android', 'Firebase', 'Google Maps API', 'Sensores del dispositivo']
       },
       {
-        icon: 'cloud',
+        icon: 'cloud-computing',
         title: 'Cloud & DevOps',
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'chart-bar',
+        icon: 'chart-dots-3',
         title: 'Datos & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'Segmentación K-means', 'Reportes PDF', 'R']
       },
       {
-        icon: 'box',
+        icon: 'augmented-reality',
         title: '3D, XR & IA',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
     ],
     competenciesTitle: 'Competencias',
+    competenciesLead: 'Lo que aporto a un equipo, más allá del stack.',
     competencies: [
       {
-        icon: 'users',
-        title: 'Trabajo en equipo bajo presión',
-        description: 'Experiencia en hackathons internacionales, entregando productos completos con equipos multidisciplinarios.'
+        icon: 'server-cog',
+        title: 'Infraestructura y operación cloud',
+        description:
+          'Operación de infraestructura gestionada en Accenture: monitoreo, soporte y mejora continua de servicios, con bases en Linux (Red Hat), automatización con Ansible y AWS.',
+        tags: ['Linux', 'Ansible', 'AWS', 'ITSM']
       },
       {
-        icon: 'book',
-        title: 'Aprendizaje autónomo',
-        description: 'Adopto rápido tecnologías nuevas (WebXR, CesiumJS, LLMs) y las aplico en proyectos reales.'
+        icon: 'stack-2',
+        title: 'Desarrollo full-stack de punta a punta',
+        description:
+          'Del diseño de la interfaz a la API y el despliegue: Angular y React, servicios con Java y Spring Boot, apps Android en Kotlin y entrega continua en la nube.',
+        tags: ['Angular', 'Spring Boot', 'Kotlin', 'CI/CD']
       },
       {
-        icon: 'world',
-        title: 'Comunicación multilingüe',
-        description: 'Español nativo, inglés C2 (EF SET) y francés B2 para colaborar en equipos internacionales.'
+        icon: 'chart-arrows',
+        title: 'Datos y analítica para decidir',
+        description:
+          'Modelado en SQL, segmentación con K-means, tableros interactivos y reportes automáticos que convierten datos operativos en decisiones claras.',
+        tags: ['SQL', 'ECharts', 'K-means', 'BI']
       },
       {
-        icon: 'file-text',
-        title: 'Documentación y colaboración',
-        description: 'Microsoft 365 y herramientas de colaboración para documentar y presentar resultados con claridad.'
+        icon: 'users-group',
+        title: 'Colaboración y comunicación',
+        description:
+          'Ganadora y nominada global en hackathons internacionales: trabajo bajo presión en equipos multidisciplinarios y comunicación en español, inglés (C2) y francés (B2).',
+        tags: ['Hackathons', 'Trabajo en equipo', 'ES · EN · FR']
       }
     ]
   },
@@ -454,6 +466,7 @@ const EN: Texts = {
       "I'm a Systems Engineer from Pontificia Universidad Javeriana (Bogotá). I work across the whole product lifecycle: Angular and React interfaces, Java and Spring Boot APIs, Android apps in Kotlin, cloud deployment and analytics dashboards that support decision-making. I currently work at Accenture as an Infrastructure Managed New Associate.",
     tabsLabel: 'Profile sections',
     tabs: { profile: 'Profile', journey: 'Journey', interests: 'Interests' },
+    card: { label: 'Professional profile', org: 'Accenture', footer: 'Systems Engineering · Bogotá, Colombia' },
     profile: [
       { label: 'Name', value: 'Katheryn Sofia Guasca' },
       { label: 'Profession', value: 'Systems Engineer · Pontificia Universidad Javeriana' },
@@ -522,57 +535,66 @@ const EN: Texts = {
     lead: 'The technologies I use to build end to end: interfaces, APIs, mobile apps, cloud and data analytics.',
     groups: [
       {
-        icon: 'layout',
+        icon: 'app-window',
         title: 'Frontend',
         items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite']
       },
       {
-        icon: 'server',
+        icon: 'server-2',
         title: 'Backend',
         items: ['Java 17', 'Spring Boot', 'Spring Cloud Gateway', 'REST APIs', 'JWT', 'SSE']
       },
       {
-        icon: 'device-mobile',
+        icon: 'device-mobile-code',
         title: 'Mobile',
         items: ['Kotlin', 'Android', 'Firebase', 'Google Maps API', 'Device sensors']
       },
       {
-        icon: 'cloud',
+        icon: 'cloud-computing',
         title: 'Cloud & DevOps',
         items: ['Docker', 'Git & GitHub', 'Vercel', 'Railway', 'Modal', 'Supabase', 'Playwright']
       },
       {
-        icon: 'chart-bar',
+        icon: 'chart-dots-3',
         title: 'Data & BI',
         items: ['PostgreSQL', 'MySQL', 'Apache ECharts', 'Recharts', 'K-means segmentation', 'PDF reporting', 'R']
       },
       {
-        icon: 'box',
+        icon: 'augmented-reality',
         title: '3D, XR & AI',
         items: ['WebGL', 'WebXR', 'Three.js', 'CesiumJS', 'Claude (LLM)', 'RAG']
       }
     ],
-    competenciesTitle: 'Strengths',
+    competenciesTitle: 'Core competencies',
+    competenciesLead: 'What I bring to a team, beyond the stack.',
     competencies: [
       {
-        icon: 'users',
-        title: 'Teamwork under pressure',
-        description: 'International hackathon experience, shipping complete products with multidisciplinary teams.'
+        icon: 'server-cog',
+        title: 'Cloud infrastructure & operations',
+        description:
+          'Managed infrastructure operations at Accenture: monitoring, support and continuous improvement of services, grounded in Linux (Red Hat), Ansible automation and AWS.',
+        tags: ['Linux', 'Ansible', 'AWS', 'ITSM']
       },
       {
-        icon: 'book',
-        title: 'Self-directed learning',
-        description: 'I pick up new technologies quickly (WebXR, CesiumJS, LLMs) and apply them in real projects.'
+        icon: 'stack-2',
+        title: 'End-to-end full-stack development',
+        description:
+          'From interface design to API and deployment: Angular and React, Java and Spring Boot services, Android apps in Kotlin and continuous delivery to the cloud.',
+        tags: ['Angular', 'Spring Boot', 'Kotlin', 'CI/CD']
       },
       {
-        icon: 'world',
-        title: 'Multilingual communication',
-        description: 'Native Spanish, C2 English (EF SET) and B2 French for working with international teams.'
+        icon: 'chart-arrows',
+        title: 'Data & analytics for decisions',
+        description:
+          'SQL modeling, K-means segmentation, interactive dashboards and automated reports that turn operational data into clear decisions.',
+        tags: ['SQL', 'ECharts', 'K-means', 'BI']
       },
       {
-        icon: 'file-text',
-        title: 'Documentation & collaboration',
-        description: 'Microsoft 365 and collaboration tools to document and present results clearly.'
+        icon: 'users-group',
+        title: 'Collaboration & communication',
+        description:
+          'Winner and global nominee at international hackathons: delivering under pressure in multidisciplinary teams, communicating in Spanish, English (C2) and French (B2).',
+        tags: ['Hackathons', 'Teamwork', 'ES · EN · FR']
       }
     ]
   },

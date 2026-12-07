@@ -132,9 +132,92 @@
   justify-content: center;
 }
 
+/* Retrato + constelación: la constelación ocupa ~145 % del tamaño de la foto */
+.portrait {
+  --photo: clamp(190px, 23vw, 290px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--photo) * 1.45);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.spin {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.spin-slow {
+  animation: orbit 70s linear infinite;
+}
+
+.spin-reverse {
+  animation: orbit 110s linear infinite reverse;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.glow {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.t2 { animation-delay: -1s; }
+.t3 { animation-delay: -2s; }
+.t4 { animation-delay: -3s; }
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.stars {
+  opacity: 0.9;
+}
+
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sparkle 5s ease-in-out infinite;
+}
+
+.s2 { animation-delay: -1.7s; }
+.s3 { animation-delay: -3.4s; }
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+
 .photo-frame {
   position: relative;
-  width: clamp(200px, 24vw, 300px);
+  width: var(--photo);
+  max-width: 69%;
   aspect-ratio: 1;
   padding: 6px;
   border-radius: 50%;

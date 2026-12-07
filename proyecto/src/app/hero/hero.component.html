@@ -34,7 +34,61 @@
   </div>
 
   <div class="hero-visual enter enter-2">
-    <div class="photo-frame">
+    <div class="portrait">
+      <!-- Constelación y órbitas decorativas alrededor del retrato -->
+      <svg class="constellation" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kg-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7f00b2" />
+            <stop offset="0.5" stop-color="#ab49cc" />
+            <stop offset="1" stop-color="#1e91ed" />
+          </linearGradient>
+          <radialGradient id="kg-node">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.45" stop-color="#4ca1f5" />
+            <stop offset="1" stop-color="#4ca1f5" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g class="spin spin-slow">
+          <circle cx="200" cy="200" r="160" fill="none" stroke="url(#kg-ring)" stroke-width="1" stroke-dasharray="2 7" opacity="0.75" />
+          <circle cx="360" cy="200" r="4" fill="#4ca1f5" class="glow" />
+          <circle cx="120" cy="61.4" r="3" fill="#ab49cc" class="glow" />
+        </g>
+
+        <g class="spin spin-reverse">
+          <ellipse cx="200" cy="200" rx="188" ry="176" fill="none" stroke="url(#kg-ring)" stroke-width="0.8" opacity="0.4" />
+          <circle cx="200" cy="24" r="3.2" fill="#8e22bb" class="glow" />
+          <circle cx="47" cy="288" r="2.6" fill="#1e91ed" class="glow" />
+        </g>
+
+        <g class="stars" stroke="#4ca1f5" stroke-opacity="0.45" stroke-width="0.8">
+          <polyline points="306,40 344,70 376,118 352,150" fill="none" />
+          <line x1="344" y1="70" x2="384" y2="66" />
+          <polyline points="26,250 46,300 84,344 128,372" fill="none" stroke="#ab49cc" />
+          <line x1="46" y1="300" x2="14" y2="326" stroke="#ab49cc" />
+        </g>
+
+        <g class="nodes">
+          <circle cx="306" cy="40" r="2.4" fill="#4ca1f5" class="twinkle t1" />
+          <circle cx="344" cy="70" r="3.4" fill="url(#kg-node)" class="twinkle t2" />
+          <circle cx="376" cy="118" r="2.2" fill="#4ca1f5" class="twinkle t3" />
+          <circle cx="352" cy="150" r="2.6" fill="#1e91ed" class="twinkle t4" />
+          <circle cx="384" cy="66" r="1.8" fill="#4ca1f5" class="twinkle t1" />
+          <circle cx="26" cy="250" r="2.2" fill="#ab49cc" class="twinkle t3" />
+          <circle cx="46" cy="300" r="3.4" fill="#ab49cc" class="twinkle t2" />
+          <circle cx="84" cy="344" r="2.4" fill="#8e22bb" class="twinkle t4" />
+          <circle cx="128" cy="372" r="2" fill="#ab49cc" class="twinkle t1" />
+          <circle cx="14" cy="326" r="1.8" fill="#ab49cc" class="twinkle t3" />
+        </g>
+
+        <!-- Destellos -->
+        <path class="sparkle s1" d="M62 92 l2.2 6.3 6.3 2.2 -6.3 2.2 -2.2 6.3 -2.2 -6.3 -6.3 -2.2 6.3 -2.2z" fill="#4ca1f5" />
+        <path class="sparkle s2" d="M338 300 l2.8 8 8 2.8 -8 2.8 -2.8 8 -2.8 -8 -8 -2.8 8 -2.8z" fill="#ab49cc" />
+        <path class="sparkle s3" d="M228 384 l1.6 4.6 4.6 1.6 -4.6 1.6 -1.6 4.6 -1.6 -4.6 -4.6 -1.6 4.6 -1.6z" fill="#1e91ed" />
+      </svg>
+
+      <div class="photo-frame">
       <img
         src="assets/imgkt.jpg"
         [alt]="t.hero.imageAlt"
@@ -43,6 +97,7 @@
         height="320"
         fetchpriority="high"
       />
+      </div>
     </div>
   </div>
 </div>

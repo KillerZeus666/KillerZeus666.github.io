@@ -9,7 +9,7 @@
     <li *ngFor="let g of t.skills.groups; let i = index" [appReveal]="i % 3">
       <div class="group">
         <div class="group-head">
-          <span class="icon-tile"><app-icon [name]="g.icon" [size]="20"></app-icon></span>
+          <span class="area-icon"><app-icon [name]="g.icon" [size]="22" [stroke]="1.6"></app-icon></span>
           <h3 class="group-title">{{ g.title }}</h3>
           <span class="group-count" aria-hidden="true">{{ g.items.length }}</span>
         </div>
@@ -38,16 +38,25 @@
     </li>
   </ul>
 
-  <h3 class="competencies-title" appReveal>{{ t.skills.competenciesTitle }}</h3>
-  <ul class="competencies">
-    <li *ngFor="let c of t.skills.competencies; let i = index" [appReveal]="i % 2">
-      <div class="competency lift">
-        <span class="icon-tile"><app-icon [name]="c.icon" [size]="20"></app-icon></span>
-        <div>
+  <div class="competencies-block">
+    <header class="competencies-head" appReveal>
+      <h3 class="competencies-title">{{ t.skills.competenciesTitle }}</h3>
+      <p class="competencies-lead">{{ t.skills.competenciesLead }}</p>
+    </header>
+    <ol class="competencies">
+      <li *ngFor="let c of t.skills.competencies; let i = index" [appReveal]="i % 2">
+        <article class="competency">
+          <div class="competency-top">
+            <span class="competency-icon"><app-icon [name]="c.icon" [size]="22"></app-icon></span>
+            <span class="competency-index" aria-hidden="true">0{{ i + 1 }}</span>
+          </div>
           <h4>{{ c.title }}</h4>
           <p>{{ c.description }}</p>
-        </div>
-      </div>
-    </li>
-  </ul>
+          <ul class="competency-tags">
+            <li *ngFor="let tag of c.tags">{{ tag }}</li>
+          </ul>
+        </article>
+      </li>
+    </ol>
+  </div>
 </div>

@@ -23,14 +23,42 @@
       >{{ t.about.tabs[tab] }}</button>
     </div>
 
-    <!-- PERFIL: dos columnas; el objetivo ocupa el ancho completo -->
+    <!-- PERFIL: tarjeta profesional tipo credencial -->
     <div *ngIf="activeTab === 'profile'" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" class="panel">
-      <dl class="profile-list">
-        <div class="profile-row lift" *ngFor="let row of t.about.profile; let last = last" [class.wide]="last">
-          <dt>{{ row.label }}</dt>
-          <dd>{{ row.value }}</dd>
-        </div>
-      </dl>
+      <article class="id-card" *ngIf="t.about.profile as rows">
+        <span class="id-glow" aria-hidden="true"></span>
+
+        <header class="id-head">
+          <div class="id-photo-wrap">
+            <img src="assets/imgkt.jpg" alt="" class="id-photo" width="76" height="76" loading="lazy" />
+          </div>
+          <div class="id-who">
+            <p class="id-label">{{ t.about.card.label }}</p>
+            <h3 class="id-name">{{ rows[0].value }}</h3>
+            <p class="id-role"><span class="visually-hidden">{{ rows[1].label }}: </span>{{ rows[1].value }}</p>
+          </div>
+          <span class="id-org">
+            <app-icon name="briefcase" [size]="15"></app-icon>{{ t.about.card.org }}
+          </span>
+        </header>
+
+        <dl class="id-grid">
+          <div class="id-field" *ngFor="let row of rows.slice(2, rows.length - 1)">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        </dl>
+
+        <dl class="id-objective">
+          <dt>{{ rows[rows.length - 1].label }}</dt>
+          <dd>{{ rows[rows.length - 1].value }}</dd>
+        </dl>
+
+        <footer class="id-foot">
+          <span>{{ t.about.card.footer }}</span>
+          <span class="id-code" aria-hidden="true"></span>
+        </footer>
+      </article>
     </div>
 
     <!-- TRAYECTORIA: experiencia y formación lado a lado -->
@@ -70,9 +98,10 @@
     <!-- INTERESES -->
     <div *ngIf="activeTab === 'interests'" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0" class="panel">
       <ul class="interests">
-        <li class="interest lift" *ngFor="let item of t.about.interests">
-          <span class="interest-icon"><app-icon [name]="item.icon" [size]="20" [stroke]="1.5"></app-icon></span>
-          <span>{{ item.label }}</span>
+        <li class="interest" *ngFor="let item of t.about.interests">
+          <span class="interest-icon"><app-icon [name]="item.icon" [size]="22" [stroke]="1.6"></app-icon></span>
+          <span class="interest-label">{{ item.label }}</span>
+          <span class="interest-ghost" aria-hidden="true"><app-icon [name]="item.icon" [size]="84" [stroke]="1"></app-icon></span>
         </li>
       </ul>
     </div>
